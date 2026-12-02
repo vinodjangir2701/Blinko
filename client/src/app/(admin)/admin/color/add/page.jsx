@@ -1,0 +1,231 @@
+"use client";
+import Link from "next/link";
+import { ArrowLeft, Palette, Plus } from "lucide-react";
+import Select from 'react-select';
+import makeAnimated from 'react-select/animated';
+import { useEffect, useRef, useState } from "react";
+import { getProduct } from "@/api/apicall";
+import { axiosClient, notify } from "@/utils/helper";
+import { useRouter } from "next/navigation";
+
+export default function AddColor() {
+
+  const animatedComponents = makeAnimated();
+  const router = useRouter();
+  const colorRef = useRef();
+  const slugRef = useRef();
+  const colorPikRef = useRef();
+  const colorCodeRef = useRef();
+  const statusRef = useRef();
+  const [colorPicker, setColorPicker] = useState("#000000")
+  const [colorStatus, setColorStatus] = useState(true)
+
+  const [products, setProducts] = useState([])
+  const [productIds, setProductIds] = useState([])
+  const [loading, setLoading] = useState(false)
+
+
+  const createSlug = () => {
+    let colorSlug = colorRef.current.value;
+    slugRef.current.value = colorSlug.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+  }
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      const { products } = await getProduct();
+      setProducts(products)
+    }
+
+    fetchProduct()
+  }, [])
+
+
+  function submitHandeler(e) {
+    e.preventDefault();
+
+    const payload = {
+      name: colorRef.current.value,
+      slug: slugRef.current.value,
+      colorCode: colorCodeRef.current.value,
+      status: colorStatus,
+      productIds: JSON.stringify(productIds),
+    };
+
+    setLoading(true)
+
+    axiosClient.post("api/color/create", payload)
+      .then((res) => {
+        notify("Color Added", res.data.success);
+        if (res.data.success) {
+          router.push("/admin/color");
+        }
+      })
+      .catch((err) => {
+        const message = err.response?.data?.message || "Something went wrong";
+        notify(message, false);
+      })
+      .finally(() => {
+        setLoading(false)
+      })
+  }
+
+
+  return (
+    <div className="p-6">
+      {/* Page Header */}
+      <h1 className="text-lg font-semibold flex gap-4 items-center">
+        <Link href="/admin/color" className="pt-0.5">
+          <ArrowLeft />
+        </Link>
+        Add New Color
+      </h1>
+
+
+      {/* Form */}
+      <form
+        onSubmit={submitHandeler}
+        className="mt-6 p-6 rounded-xl shadow-[0_15px_60px_-15px_rgba(0,0,0,0.1)]"
+      >
+        {/* Section Heading */}
+        <h2 className="text-base font-semibold text-gray-800 flex items-center gap-2 mb-6">
+          <Palette size={20} className="text-sky-600" />
+          Color Information
+        </h2>
+
+        {/* Color Name & Slug */}
+        <div className="grid grid-cols-2 gap-5">
+          <div className="flex flex-col gap-3">
+            <label htmlFor="colorname">Color Name</label>
+            <input
+              onChange={createSlug}
+              type="text"
+              ref={colorRef}
+              id="colorname"
+              name="colorname"
+              placeholder="e.g. Black"
+              required
+              className="px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-sky-400 focus:outline-4 focus:outline-sky-100"
+            />
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <label htmlFor="slug">Slug</label>
+            <input
+              type="text"
+              ref={slugRef}
+              id="slug"
+              name="slug"
+              placeholder="e.g. black"
+              required
+              disabled
+              className="px-4 py-2 rounded-xl border-2 border-gray-200 bg-gray-50 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        {/* Color Code */}
+        <div className="mt-6 flex flex-col gap-3">
+          <label htmlFor="colorCode">Color Code</label>
+
+          <div className="flex items-center gap-4">
+            <input
+              ref={colorPikRef}
+              type="color"
+              id="colorPicker"
+              name="colorPicker"
+              onChange={(e) => setColorPicker(e.target.value)}
+              aria-label="Choose a color"
+              className="h-12 w-16 cursor-pointer rounded-lg border border-gray-200 bg-white p-1"
+            />
+
+            <input
+              ref={colorCodeRef}
+              value={colorPicker}
+              type="text"
+              id="colorCode"
+              name="colorCode"
+              placeholder="#000000"
+              required
+              className="flex-1 px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-sky-400 focus:outline-none"
+            />
+          </div>
+
+          <p className="text-xs text-gray-400">
+            Enter a HEX color code, for example #000000 or #FF5733.
+          </p>
+        </div>
+
+        <div className="col-span-2 flex flex-col gap-3 mt-6 border-t border-gray-100 pt-5">
+          <label htmlFor="productIds">Available Products</label>
+          <Select
+            onChange={(e) => setProductIds(e.map((item) => item.value))}
+            instanceId='color-select'
+            closeMenuOnSelect={true}
+            components={animatedComponents}
+            name='productIds'
+            isMulti
+            options={
+              products?.map((product) => (
+                { value: product._id, label: product.name }
+              ))
+            }
+          />
+
+        </div>
+
+        {/* Settings */}
+        <div className="mt-8 border-t border-gray-100 pt-6">
+          <h2 className="text-base font-semibold text-gray-800 mb-5">
+            Color Settings
+          </h2>
+
+          <div className="grid grid-cols-2 gap-5">
+            {/* Status */}
+            <label className="flex items-center justify-between gap-4 border border-gray-200 rounded-xl p-4 cursor-pointer">
+              <div>
+                <p className="font-medium text-gray-700">
+                  Color Status
+                </p>
+                <p className="text-sm text-gray-400 mt-1">
+                  Enable or disable this color
+                </p>
+              </div>
+
+              <input
+                ref={statusRef}
+                onChange={(e) => setColorStatus(e.target.checked)}
+                type="checkbox"
+                name="status"
+                defaultChecked
+                className="h-4 w-4 accent-sky-600"
+              />
+            </label>
+
+
+          </div>
+        </div>
+
+        {/* Actions */}
+        <div className="mt-8 border-t border-gray-100 pt-6 flex justify-end gap-4">
+          <Link
+            href="/admin/color"
+            className="px-6 py-2 rounded-xl border border-gray-300 text-gray-600 hover:bg-gray-50"
+          >
+            Cancel
+          </Link>
+
+          <button
+            type="submit"
+            className="flex items-center gap-2 bg-[color:var(--prime-color)] hover:bg-[color:var(--sec-color)] text-white px-6 py-2 rounded-xl text-md font-medium transition"
+          >
+            <Plus size={18} />
+            {
+              loading ? "Adding..." : "Add Color"
+            }
+
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@import "primereact/resources/themes/lara-light-indigo/theme.css";
+@import "primereact/resources/primereact.min.css";
+
+
+html,
+body {
+  overflow-x: hidden;
+  font-family: "Dosis", sans-serif;
+}
+
+:root {
+  --prime-color: #5D87FF;
+  --sec-color: #779afb;
+}
+
+.bg-\[color\:var\(--prime-color\)\] {
+  background-color: #5D87FF;
+}
+
+.bg-\[color\:var\(--sec-color\)\] {
+  background-color: #779afb;
+}
+
+
+/* =============================== category-slider ====================  */
+
+
+/* Slider Wrapper */
+.category-slider {
+  position: relative;
+}
+
+/* Arrow Circle */
+.category-slider .slick-prev,
+.category-slider .slick-next {
+  z-index: 10;
+  width: 45px;
+  height: 45px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* Arrow Position */
+.category-slider .slick-prev {
+  left: -15px;
+}
+
+.category-slider .slick-next {
+  right: -15px;
+}
+
+/* Remove Default Slick Icons */
+.category-slider .slick-prev:before,
+.category-slider .slick-next:before {
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  line-height: 1;
+  color: #202435;
+  /* opacity: 1; */
+}
+
+/* Left Arrow */
+.category-slider .slick-prev:before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  background-image: url("/arrow-left.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 1;
+  left: -26px;
+
+}
+
+/* Right Arrow */
+.category-slider .slick-next:before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  background-image: url("/arrow-right.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 1;
+  right: -26px;
+
+}
+
+/* Hover Effect */
+.category-slider .slick-prev:hover,
+.category-slider .slick-next:hover {
+  background: #ffffff;
+  /* box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); */
+  /* transform: scale(1.05); */
+}
+
+/* Disabled Arrow */
+.category-slider .slick-disabled {
+  cursor: not-allowed;
+}
+
+/* Mobile Arrow Hide */
+@media screen and (max-width: 768px) {
+
+  .category-slider .slick-prev,
+  .category-slider .slick-next {
+    width: 40px;
+    height: 40px;
+    box-shadow: none;
+    border: 1px solid #929397;
+  }
+
+
+  /* Left Arrow */
+  .category-slider .slick-prev:before {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Right Arrow */
+  .category-slider .slick-next:before {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Arrow Position */
+  .category-slider .slick-prev {
+    left: -18px;
+     
+  }
+
+  .category-slider .slick-next {
+    right: -18px;
+     
+  }
+}
+
+
+/* =============================== bestSeller-slider ====================  */
+
+
+/* Slider Wrapper */
+.bestSeller-slider {
+  position: relative;
+}
+
+/* Arrow Circle */
+.bestSeller-slider .slick-prev,
+.bestSeller-slider .slick-next {
+  z-index: 10;
+  width: 45px;
+  height: 45px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* Arrow Position */
+.bestSeller-slider .slick-prev {
+  left: -15px;
+}
+
+.bestSeller-slider .slick-next {
+  right: -15px;
+}
+
+/* Remove Default Slick Icons */
+.bestSeller-slider .slick-prev:before,
+.bestSeller-slider .slick-next:before {
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  line-height: 1;
+  color: #202435;
+  /* opacity: 1; */
+}
+
+/* Left Arrow */
+.bestSeller-slider .slick-prev:before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  background-image: url("/arrow-left.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 1;
+  left: -26px;
+
+}
+
+/* Right Arrow */
+.bestSeller-slider .slick-next:before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  background-image: url("/arrow-right.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 1;
+  right: -26px;
+
+}
+
+
+
+/* =================  Thin Custom Scrollbar =====================*/
+
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #c5c9d5b9 transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c5c9d5;
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #233A95;
+}
