@@ -4,7 +4,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { LuChevronRight, LuTrash2, LuShoppingBag, LuShoppingCart, } from "react-icons/lu";
+import { LuChevronRight, LuTrash2, LuShoppingBag, LuShoppingCart, LuArrowRight, } from "react-icons/lu";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteWishlist, deleteFromWishlist, wishlistItemMoveToCart } from "@/Redux/features/cartSlice";
 
@@ -16,136 +16,207 @@ export default function WishlistPage() {
 
   return (
     <main >
-      <div className="rounded-md bg-white p-8">
+      <div className="rounded-md bg-white p-4 sm:p-4">
 
         {/* Wishlist Products */}
-        <section className="w-full overflow-hidden rounded-md bg-white">
+        <section className="w-full overflow-hidden rounded-lg border border-[#e5e7ef] bg-white">
 
           {/* Section Heading */}
-          <div className="flex justify-between items-center border-b border-[#e5e7ef] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7ef] px-3 py-4 sm:px-6 sm:py-5">
 
-            <h2 className="text-[20px] font-semibold">
-              Saved Products
-            </h2>
+            <div>
+              <h2 className="text-[21px] font-semibold sm:text-[23px]">
+                Saved Products
+              </h2>
 
-            <button
-              className="text-[#c17878] border-[#ab7777] rounded-full border px-4 py-1.5 flex items-center gap-2 text-[16px] cursor-pointer font-medium"
-              onClick={() => dispatcher(deleteWishlist())}
-            >
-              Clear Wishlist
-            </button>
+              <p className="mt-0.5 text-[12px] text-[#8b90a1] sm:text-[13px]">
+                {wishlistItems.length} items in your wishlist
+              </p>
+            </div>
+
+            {wishlistItems.length > 0 && (
+              <button
+                type="button"
+                className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#f1dada] px-3 py-2 text-[12px] font-medium text-[#c17878] transition hover:bg-[#fff5f5] sm:px-4 sm:text-[14px]"
+                onClick={() => dispatcher(deleteWishlist())}
+              >
+                <LuTrash2 size={15} />
+                Clear Wishlist
+              </button>
+            )}
 
           </div>
 
           {/* Desktop Table Heading */}
-          <div className="hidden grid-cols-[1fr_110px_200px_50px] gap-4 border-b border-[#e5e7ef] bg-[#fafbfc32]  py-4 text-[14px] font-medium uppercase text-[#000] md:grid">
-            <span>Product</span>
-            <span>Price</span>
-            <span>Availability</span>
-            <span></span>
-          </div>
+          {wishlistItems.length > 0 && (
+            <div className="hidden grid-cols-[minmax(0,1fr)_110px_200px_60px] items-center gap-4 border-b border-[#e5e7ef] bg-[#fafbfc] px-7 py-4 text-[13px] font-semibold uppercase tracking-wide text-[#687080] lg:grid">
+
+              <span>Product</span>
+              <span>Price</span>
+              <span>Availability</span>
+              <span></span>
+
+            </div>
+          )}
 
           {/* Wishlist Items */}
           <div className="divide-y divide-[#e5e7ef]">
 
-            {wishlistItems?.map((item) => (
+            {wishlistItems.length > 0 ? (
+              wishlistItems.map((item) => (
 
-              <div
-                key={item._id}
-                className="grid grid-cols-1 gap-4  py-6   md:grid-cols-[1fr_110px_200px_50px] md:items-center md:gap-4"
-              >
+                <div
+                  key={item._id}
+                  className="grid grid-cols-1 gap-3 px-3 py-4 sm:px-5 sm:py-5 lg:grid-cols-[minmax(0,1fr)_110px_200px_60px] lg:items-center lg:gap-4 lg:px-7 lg:py-6"
+                >
 
-                {/* Product */}
-                <div className="flex min-w-0 items-center gap-4">
+                  {/* Product */}
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-4">
 
-                  <div className="flex h-[100px] w-[100px] shrink-0 items-center justify-center rounded-md bg-[#f7f8fb] p-2">
-                    <Image
-                      src={item.thumbnail}
-                      alt={item.name}
-                      width={90}
-                      height={90}
-                      unoptimized
-                      className="h-full w-full object-contain"
-                    />
+                    <div className="flex h-[82px] w-[82px] shrink-0 items-center justify-center rounded-lg bg-[#f7f8fb] p-2 sm:h-[100px] sm:w-[100px]">
+
+                      <Image
+                        src={item.thumbnail}
+                        alt={item.name}
+                        width={90}
+                        height={90}
+                        unoptimized
+                        className="h-full w-full object-contain"
+                      />
+
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+
+                      <h3 className="line-clamp-2 text-[14px] font-medium leading-5 transition hover:text-[#29bdf2] sm:text-[17px] sm:leading-6 lg:text-[18px]">
+                        {item.name}
+                      </h3>
+
+                      <p
+                        className={`mt-1.5 text-[12px] font-medium sm:text-[14px] ${item.stock === "In Stock"
+                            ? "text-[#00a651]"
+                            : "text-[#e31845]"
+                          }`}
+                      >
+                        ● {item.stock}
+                      </p>
+
+                      {/* Mobile Price */}
+                      <div className="mt-1 flex items-center gap-2 lg:hidden">
+
+                        <span className="text-[15px] font-semibold text-[#202435]">
+                          ${Number(item.finalPrice).toFixed(2)}
+                        </span>
+
+                        {item.originalPrice > item.finalPrice && (
+                          <span className="text-[12px] text-[#a5a9b5] line-through">
+                            ${Number(item.originalPrice).toFixed(2)}
+                          </span>
+                        )}
+
+                      </div>
+
+                    </div>
+
+                    {/* Mobile Remove Button */}
+                    <button
+                      type="button"
+                      aria-label="Remove from wishlist"
+                      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#e31845] transition hover:bg-[#fff1f1] lg:hidden"
+                      onClick={() =>
+                        dispatcher(deleteFromWishlist({ id: item._id }))
+                      }
+                    >
+                      <LuTrash2 size={18} />
+                    </button>
 
                   </div>
 
-                  <div className="min-w-0">
+                  {/* Desktop Price */}
+                  <div className="hidden lg:block">
 
-                    <h3 className="line-clamp-2 text-[18px] font-medium leading-6 hover:text-[#29bdf2]">
-                      {item.name}
-                    </h3>
+                    <p className="text-[18px] font-semibold">
+                      ${Number(item.finalPrice).toFixed(2)}
+                    </p>
 
-                    <p
-                      className={`mt-2 text-[14px] ${item.stock === "In Stock"
-                          ? "text-[#00a651]"
-                          : "text-[#e31845]"
+                    {item.originalPrice > item.finalPrice && (
+                      <p className="text-[13px] text-[#a5a9b5] line-through">
+                        ${Number(item.originalPrice).toFixed(2)}
+                      </p>
+                    )}
+
+                  </div>
+
+                  {/* Add to Cart */}
+                  <div className="flex items-center justify-between gap-3 lg:block">
+
+                    <span className="text-[12px] text-[#8b90a1] lg:hidden">
+                      Availability
+                    </span>
+
+                    <button
+                      type="button"
+                      disabled={item.status !== true}
+                      onClick={() => dispatcher(wishlistItemMoveToCart(item))}
+                      className={`flex h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-semibold transition sm:h-[42px] sm:gap-2 sm:px-4 sm:text-[14px] ${item.status === true
+                          ? "bg-[#233A95] text-white hover:bg-[#192c78]"
+                          : "cursor-not-allowed bg-[#e5e7ef] text-[#8b90a1]"
                         }`}
                     >
-                      ● {item.stock}
-                    </p>
+                      <LuShoppingCart size={16} />
+                      Move to Cart
+                    </button>
 
-                    <p className="mt-1 text-[14px] text-[#8b90a1] md:hidden">
-                      ${item.finalPrice.toFixed(2)}
-                    </p>
+                  </div>
+
+                  {/* Desktop Remove */}
+                  <div className="hidden justify-center lg:flex">
+
+                    <button
+                      type="button"
+                      aria-label="Remove from wishlist"
+                      className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#e31845] transition hover:bg-[#fff1f1]"
+                      onClick={() =>
+                        dispatcher(deleteFromWishlist({ id: item._id }))
+                      }
+                    >
+                      <LuTrash2 size={19} />
+                    </button>
 
                   </div>
 
                 </div>
 
-                {/* Price */}
-                <div className="hidden md:block">
+              ))
+            ) : (
 
-                  <p className="text-[19px] font-medium">
-                    ${item.finalPrice.toFixed(2)}
-                  </p>
+              /* Empty Wishlist */
+              <div className="flex flex-col items-center justify-center px-4 py-14 text-center sm:py-20">
 
-                  <p className="text-[14px] text-[#a5a9b5] line-through">
-                    ${item.originalPrice.toFixed(2)}
-                  </p>
-
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#f2f5ff] text-[#233A95] sm:h-20 sm:w-20">
+                  <LuShoppingBag size={30} />
                 </div>
 
-                {/* Availability / Add to Cart */}
-                <div className="flex items-center justify-between md:block">
+                <h3 className="text-[18px] font-semibold sm:text-[21px]">
+                  Your wishlist is empty
+                </h3>
 
-                  <span className="text-[14px] text-[#8b90a1] md:hidden">
-                    Availability
-                  </span>
+                <p className="mt-2 max-w-[320px] text-[13px] leading-6 text-[#8b90a1] sm:text-[14px]">
+                  You havent saved any products yet. Explore our collection
+                  and save your favourite products.
+                </p>
 
-                  <button
-                    onClick={() => dispatcher(wishlistItemMoveToCart(item))}
-                    className={`flex h-[42px] items-center justify-center gap-2 rounded-full px-4 text-[16px] font-semibold transition ${item.status === true
-                        ? "border-2 border-[#233A95] text-[#233A95] hover:bg-[#192c78] hover:text-white cursor-pointer"
-                        : "bg-[#e5e7ef] text-[#8b90a1] cursor-not-allowed"
-                      }`}
-                  >
-                    <LuShoppingCart size={17} />
-                    Move to Cart
-                  </button>
-
-
-                </div>
-
-                {/* Remove */}
-                <div className="flex justify-center">
-
-                  <button
-                    type="button"
-                    aria-label="Remove from wishlist"
-                    className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#e31845] transition"
-                    onClick={() => dispatcher(deleteFromWishlist({ id: item._id }))}
-                  >
-                    <LuTrash2 size={20} />
-                  </button>
-
-                </div>
-
-                 
+                <Link
+                  href="/shop"
+                  className="mt-5 flex items-center gap-2 rounded-full bg-[#233A95] px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-[#192c78]"
+                >
+                  Explore Products
+                  <LuArrowRight size={16} />
+                </Link>
 
               </div>
 
-            ))}
+            )}
 
           </div>
 

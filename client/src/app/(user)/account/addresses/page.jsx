@@ -70,7 +70,7 @@ export default function AddressesPage() {
   return (
     <main className="">
 
-      <div className="rounded-md bg-white p-8 sm:p-10">
+      <div className="rounded-md bg-white p-4 sm:p-10">
         {/* Add Address Form */}
         <div className="  bg-white">
 
@@ -215,7 +215,7 @@ export default function AddressesPage() {
       </div>
 
       {/* Saved Addresses Below Form */}
-      <div className="rounded-md bg-white mt-5 p-8 sm:p-10">
+      <div className="rounded-md bg-white mt-5 p-4 sm:p-10">
 
         {/* Section Heading */}
         <div className="mb-2 pb-5">

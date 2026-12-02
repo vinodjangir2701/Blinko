@@ -12,7 +12,7 @@ export default async function AccountPage() {
        
       <div className="min-w-0 space-y-4">
         {/* Welcome Card */}
-        <div className="rounded-md bg-white p-8 sm:p-7">
+        <div className="rounded-md bg-white p-4 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-[24px] font-semibold text-gray-900">
@@ -31,7 +31,7 @@ export default async function AccountPage() {
         </div>
 
         {/* Personal Information */}
-        <div className="overflow-hidden rounded-md bg-white p-8 sm:p-7">
+        <div className="overflow-hidden rounded-md bg-white p-4 sm:p-7">
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-6">
             <div>

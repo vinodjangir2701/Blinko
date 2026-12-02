@@ -1,32 +1,34 @@
-
 "use client";
-
 import { useState } from "react";
-import {
-  ChevronDown,
-  Search,
-  X,
-  RotateCcw,
-} from "lucide-react";
+import { ChevronDown, Search, RotateCcw, Filter } from "lucide-react";
 
-const defaultColors = [
-  { name: "Black", value: "#202020" },
-  { name: "White", value: "#ffffff" },
-  { name: "Red", value: "#e31845" },
-  { name: "Blue", value: "#2563eb" },
-  { name: "Green", value: "#16a34a" },
-  { name: "Yellow", value: "#facc15" },
-  { name: "Gray", value: "#9ca3af" },
-];
 
-export default function ShopFilter({
-  categories = [],
-  brands = [],
-  colors = defaultColors,
-  filters,
-  onFilterChange,
-  onClear,
-}) {
+// Section component BAHAR define kiya (andar define karne se har render pe naya component ban jata hai)
+function Section({ title, open, onToggle, children }) {
+  return (
+    <div className="border-b border-[#e5e7ef] py-5">
+      <button
+        type="button"
+        onClick={onToggle}
+        className="flex w-full items-center justify-between text-left"
+      >
+        <span className="text-[20px] font-semibold text-[#202435]">{title}</span>
+        <ChevronDown
+          size={24}
+          className={`text-[#8b90a1] transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && <div className="mt-4">{children}</div>}
+    </div>
+  );
+}
+
+export default function ShopFilter({ categories = [], brands = [], colors = [], filters,  onFilterChange, onClear, }) {
+
+
+   
+
   const [expanded, setExpanded] = useState({
     category: true,
     brand: true,
@@ -36,78 +38,31 @@ export default function ShopFilter({
   });
 
   const [brandSearch, setBrandSearch] = useState("");
-
-  const toggleSection = (section) => {
-    setExpanded((prev) => ({
-      ...prev,
-      [section]: !prev[section],
-    }));
-  };
-
-  const updateFilter = (key, value) => {
-    onFilterChange?.({
-      ...filters,
-      [key]: value,
-    });
-  };
+  const toggleSection = (section) => setExpanded((prev) => ({ ...prev, [section]: !prev[section] }));
+  const updateFilter = (key, value) => { onFilterChange?.({ ...filters, [key]: value }); };
 
   const toggleArrayValue = (key, value) => {
     const current = filters?.[key] || [];
-
     const updated = current.includes(value)
       ? current.filter((item) => item !== value)
       : [...current, value];
-
     updateFilter(key, updated);
   };
+  const filteredBrands = brands.filter((brand) => brand.name.toLowerCase().includes(brandSearch.toLowerCase()));
+  const selectedCount = (filters?.categories?.length || 0) + (filters?.brands?.length || 0) + (filters?.colors?.length || 0) + (filters?.availability ? 1 : 0);
 
-  const Section = ({ title, section, children }) => (
-    <div className="border-b border-[#e5e7ef] py-5">
-      <button
-        type="button"
-        onClick={() => toggleSection(section)}
-        className="flex w-full items-center justify-between text-left"
-      >
-        <span className="text-[15px] font-semibold text-[#202435]">
-          {title}
-        </span>
 
-        <ChevronDown
-          size={18}
-          className={`text-[#8b90a1] transition-transform ${
-            expanded[section] ? "rotate-180" : ""
-          }`}
-        />
-      </button>
 
-      {expanded[section] && (
-        <div className="mt-4">{children}</div>
-      )}
-    </div>
-  );
-
-  const filteredBrands = brands.filter((brand) =>
-    brand.name.toLowerCase().includes(brandSearch.toLowerCase())
-  );
-
-  const selectedCount =
-    (filters?.categories?.length || 0) +
-    (filters?.brands?.length || 0) +
-    (filters?.colors?.length || 0) +
-    (filters?.availability ? 1 : 0);
 
   return (
     <div className="w-full bg-white">
 
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#e5e7ef] pb-4">
-        <div>
-          <h2 className="text-lg font-semibold text-[#202435]">
-            Filter Products
-          </h2>
-          <p className="mt-1 text-xs text-[#8b90a1]">
-            Refine your product search
-          </p>
+        <div className="flex items-center gap-2.5">
+          <Filter size={21} />
+          <h2 className="text-[22px] font-semibold text-[#202435]">Filter</h2>
+          {/* <p className="mt-1 text-xs text-[#8b90a1]">Refine your product search</p> */}
         </div>
 
         <button
@@ -123,10 +78,7 @@ export default function ShopFilter({
       {/* Active count */}
       {selectedCount > 0 && (
         <div className="mt-4 flex items-center justify-between rounded-lg bg-[#f7f8fb] px-3 py-2">
-          <span className="text-xs text-[#71778a]">
-            {selectedCount} filters selected
-          </span>
-
+          <span className="text-xs text-[#71778a]">{selectedCount} filters selected</span>
           <button
             type="button"
             onClick={onClear}
@@ -138,43 +90,39 @@ export default function ShopFilter({
       )}
 
       {/* Category */}
-      <Section title="Categories" section="category">
+      <Section title="Categories" open={expanded.category} onToggle={() => toggleSection("category")} >
         <div className="space-y-3">
-          {categories.map((category) => (
-            <label
-              key={category._id}
-              className="flex cursor-pointer items-center justify-between gap-2 text-sm text-[#555b6e] hover:text-[#29bdf2]"
-            >
-              <span className="flex items-center gap-2">
+
+          <div className="max-h-[220px] space-y-3 overflow-y-auto px-1 scrollbar-none ">
+            {categories.map((category) => (
+              <label
+                key={category._id}
+                className="flex cursor-pointer items-center gap-3 text-sm text-[#555b6e] hover:text-[#29bdf2]"
+              >
                 <input
                   type="checkbox"
                   checked={(filters?.categories || []).includes(category._id)}
-                  onChange={() =>
-                    toggleArrayValue("categories", category._id)
-                  }
+                  onChange={() => toggleArrayValue("categories", category._id)}
                   className="h-4 w-4 accent-[#29bdf2]"
                 />
                 {category.name}
-              </span>
-            </label>
-          ))}
+              </label>
+            ))}
+          </div>
 
           {categories.length === 0 && (
-            <p className="text-xs text-[#8b90a1]">
-              Categories will appear here.
-            </p>
+            <p className="text-xs text-[#8b90a1]">Categories will appear here.</p>
           )}
         </div>
       </Section>
 
       {/* Brand */}
-      <Section title="Brands" section="brand">
+      <Section title="Brands" open={expanded.brand} onToggle={() => toggleSection("brand")} >
         <div className="relative mb-3">
           <Search
             size={16}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8b90a1]"
           />
-
           <input
             type="text"
             value={brandSearch}
@@ -184,11 +132,12 @@ export default function ShopFilter({
           />
         </div>
 
-        <div className="max-h-[220px] space-y-3 overflow-y-auto">
+        <div className="max-h-[220px] space-y-3 overflow-y-auto scrollbar-thin scrollbar-gutter-both">
+
           {filteredBrands.map((brand) => (
             <label
               key={brand._id}
-              className="flex cursor-pointer items-center gap-2 text-sm text-[#555b6e] hover:text-[#29bdf2]"
+              className="flex cursor-pointer items-center gap-4 text-sm text-[#555b6e] hover:text-[#29bdf2]"
             >
               <input
                 type="checkbox"
@@ -201,58 +150,48 @@ export default function ShopFilter({
           ))}
 
           {filteredBrands.length === 0 && (
-            <p className="text-xs text-[#8b90a1]">
-              No brands found.
-            </p>
+            <p className="text-xs text-[#8b90a1]">No brands found.</p>
           )}
         </div>
       </Section>
 
       {/* Price */}
-      <Section title="Price Range" section="price">
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="mb-1.5 block text-xs text-[#8b90a1]">
-                Minimum
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={filters?.minPrice ?? ""}
-                onChange={(e) =>
-                  updateFilter("minPrice", e.target.value)
-                }
-                placeholder="Min price"
-                className="w-full min-w-0 rounded-lg border border-[#e5e7ef] px-3 py-2.5 text-sm outline-none focus:border-[#29bdf2]"
-              />
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-xs text-[#8b90a1]">
-                Maximum
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={filters?.maxPrice ?? ""}
-                onChange={(e) =>
-                  updateFilter("maxPrice", e.target.value)
-                }
-                placeholder="Max price"
-                className="w-full min-w-0 rounded-lg border border-[#e5e7ef] px-3 py-2.5 text-sm outline-none focus:border-[#29bdf2]"
-              />
-            </div>
+      <Section
+        title="Price Range"
+        open={expanded.price}
+        onToggle={() => toggleSection("price")}
+      >
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="mb-1.5 block text-xs text-[#8b90a1]">Minimum</label>
+            <input
+              type="number"
+              min="0"
+              value={filters?.minPrice ?? ""}
+              onChange={(e) => updateFilter("minPrice", e.target.value)}
+              placeholder="Min price"
+              className="w-full min-w-0 rounded-lg border border-[#e5e7ef] px-3 py-2.5 text-sm outline-none focus:border-[#29bdf2]"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-xs text-[#8b90a1]">Maximum</label>
+            <input
+              type="number"
+              min="0"
+              value={filters?.maxPrice ?? ""}
+              onChange={(e) => updateFilter("maxPrice", e.target.value)}
+              placeholder="Max price"
+              className="w-full min-w-0 rounded-lg border border-[#e5e7ef] px-3 py-2.5 text-sm outline-none focus:border-[#29bdf2]"
+            />
           </div>
         </div>
       </Section>
 
       {/* Colors */}
-      <Section title="Colors" section="color">
+      <Section title="Colors" open={expanded.color} onToggle={() => toggleSection("color")} >
         <div className="flex flex-wrap gap-3">
           {colors.map((color) => {
             const selected = (filters?.colors || []).includes(color.name);
-
             return (
               <button
                 key={color.name}
@@ -260,15 +199,14 @@ export default function ShopFilter({
                 title={color.name}
                 aria-label={color.name}
                 onClick={() => toggleArrayValue("colors", color.name)}
-                className={`flex h-8 w-8 items-center justify-center rounded-full border ${
-                  selected
-                    ? "border-[#29bdf2] ring-2 ring-[#29bdf2] ring-offset-2"
-                    : "border-[#e5e7ef]"
-                }`}
+                className={`flex h-8 w-8 items-center justify-center rounded-full border ${selected
+                  ? "border-[#29bdf2] ring-2 ring-[#29bdf2] ring-offset-2"
+                  : "border-[#e5e7ef]"
+                  }`}
               >
                 <span
                   className="h-6 w-6 rounded-full border border-black/10"
-                  style={{ backgroundColor: color.value }}
+                  style={{ backgroundColor: color.colorCode }}
                 />
               </button>
             );
@@ -277,7 +215,7 @@ export default function ShopFilter({
       </Section>
 
       {/* Availability */}
-      <Section title="Availability" section="availability">
+      <Section title="Availability" open={expanded.availability} onToggle={() => toggleSection("availability")}>
         <div className="space-y-3">
           {[
             { label: "In Stock", value: "in-stock" },
@@ -307,6 +245,8 @@ export default function ShopFilter({
           </button>
         </div>
       </Section>
+
+
 
     </div>
   );
