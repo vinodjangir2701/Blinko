@@ -4,7 +4,6 @@ const OrderModel = require("../models/order.model");
 const { sendSuccess, sendCreated, sendUpdated, sendNoContent, sendBadRequest, sendUnauthorized, sendForbidden, sendNotFound, sendConflict, sendValidationError, sendServerError, } = require("../utils/response");
 const { sendOrderMail } = require('../utils/mailOtp');
 
-
 const createOrder = async (req, res) => {
   try {
     const { id } = req.user;
@@ -21,9 +20,7 @@ const createOrder = async (req, res) => {
       "pincode",
     ];
 
-    if (!shippingAddress || requiredFields.some(
-      (field) => typeof shippingAddress[field] !== "string" || !shippingAddress[field].trim())
-      ) {
+    if (!shippingAddress || requiredFields.some((field) => typeof shippingAddress[field] !== "string" || !shippingAddress[field].trim())) {
       return sendBadRequest(res, "Please provide complete shipping address");
     }
 
@@ -36,12 +33,13 @@ const createOrder = async (req, res) => {
     const cart = await CartModel.findOne({ user: id }).populate("items.product");
     if (!cart || cart.items.length === 0) return sendBadRequest(res, "Your cart is empty");
 
- 
+
     let originalTotal = 0;
     let finalTotal = 0;
     const orderItems = [];
 
     for (const item of cart.items) {
+
       const product = item.product;
       if (!product) return sendBadRequest(res, "One or more products are unavailable");
       const quantity = item.quantity;
@@ -72,7 +70,8 @@ const createOrder = async (req, res) => {
       });
     }
 
-    if(!mongoose.isValidObjectId(id)) return sendNotFound(res, "UserId not valid found");
+    if (!mongoose.isValidObjectId(id)) return sendNotFound(res, "UserId not valid found");
+
 
     // STEP 7: Create order
     const order = await OrderModel.create({
@@ -99,12 +98,39 @@ const createOrder = async (req, res) => {
     // STEP 8: Empty user's cart
     cart.items = [];
     await cart.save();
-
     await sendOrderMail(email, order);
 
-    // STEP 9: Send response
-    return sendCreated(res, "Order placed successfully", order);
-     
+    if (paymentMethod === "COD") {
+      return sendCreated(res, "Order placed successfully", order);
+    }
+    else if (paymentMethod === "Online") {
+
+      return sendCreated(res, "Order placed successfully", order);
+
+
+      // var options = {
+      //   amount: originalTotal,  // Amount is in currency subunits. originalTotal
+      //   currency: "INR",
+      //   receipt: order._id
+      // };
+
+      // instance.orders.create(options, async function (err, razorpayOrder) {
+      //   if (err) {
+      //     return res.status(400).json({ success: false, message: `payment failed - ${err?.error.description}` })
+      //   }
+      //    order.payment.razorpay_OrderId = razorpayOrder.id
+      //   await order.save();
+
+      //   return sendSuccess(res, "Payment success", {
+      //     orderId: razorpayOrder.receipt,
+      //     razorpay_OrderId: razorpayOrder.id,
+      //     key: process.env.RAZORPAY_KEY_ID,
+      //     paymentMethod,
+      //     order,
+      //   })
+      // });
+
+    }
 
   } catch (error) {
     console.error("Create Order Error:", error);
@@ -122,4 +148,40 @@ const getAllOrder = async (req, res) => {
   }
 };
 
-module.exports = { createOrder, getAllOrder };
+const deleteOrder = async (req, res) => {
+
+  const { orderId } = req.params;
+  try {
+    const order = await OrderModel.findByIdAndDelete(orderId);
+    if (!order) {
+      return sendNotFound(res, "Order not found");
+    }
+    return sendSuccess(res, "Order deleted successfully", order);
+  } catch (error) {
+    console.error("Delete Order Error:", error);
+    return sendServerError(res, "Internal Server Error", error.message);
+  }
+};
+
+
+const updateOrder = async (req, res) => {
+  const { orderId } = req.params;
+  const { orderStatus, paymentStatus } = req.body;
+
+  try {
+    const order = await OrderModel.findByIdAndUpdate(
+      orderId,
+      { orderStatus, paymentStatus },
+      { new: true }
+    );
+    if (!order) {
+      return sendNotFound(res, "Order not found");
+    }
+    return sendSuccess(res, "Order updated successfully", order);
+  } catch (error) {
+    console.error("Update Order Error:", error);
+    return sendServerError(res, "Internal Server Error", error.message);
+  }
+};
+
+module.exports = { createOrder, getAllOrder, deleteOrder, updateOrder };

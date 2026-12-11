@@ -1,6 +1,7 @@
 
 import { UserRound, Pencil, Mail, Phone, CalendarDays, } from "lucide-react";
 import { getMe } from "@/api/server-api";
+export const instant = false
 
 export default async function AccountPage() {
   const { user } = await getMe();

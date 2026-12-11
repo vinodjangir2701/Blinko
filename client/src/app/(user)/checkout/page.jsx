@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,32 +12,38 @@ import { GrSecure } from "react-icons/gr";
 import Spinner from "@/app/components/users/Spinner";
 import { getProduct } from "@/api/apicall";
 import { useRouter } from "next/navigation";
+import { useRazorpay, RazorpayOrderOptions } from "react-razorpay";
+
 
 
 export default function CheckoutPage() {
 
-  const router = useRouter();
+  const { error, isLoading, Razorpay } = useRazorpay();
 
+
+  const router = useRouter();
   const dispatch = useDispatch();
   const { cartItems } = useSelector((store) => store.cart);
   const { user } = useSelector((store) => store.user);
-
   const [loading, setLoading] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState();
-
   const [selectedAddressId, setSelectedAddressId] = useState();
-  
   const selectedAddress = user?.addresses?.find((address) => address._id == selectedAddressId);
-
-
   // Calculate totals
   const originalTotal = cartItems.reduce((total, item) => total + Number(item.originalPrice) * item.quantity, 0);
   const subtotal = cartItems.reduce((total, item) => total + Number(item.finalPrice) * item.quantity, 0);
-
   const shipping = 0;
   const discount = originalTotal - subtotal;
   const total = subtotal + shipping;
+
+  useEffect(() => {
+    if (cartItems.length > 0) {
+      // eslint-disable-next-line
+      setPlacedOrder(null)
+    }
+  }, [cartItems])
+
 
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
@@ -64,16 +70,91 @@ export default function CheckoutPage() {
 
     setLoading(true);
 
-
     axiosClient.post("api/order/create", payload).then(
-      (res) => {
+      async (res) => {
+
+        const createOrderRes = res.data?.data;
         notify(res.data?.message, res.data?.success);
-        if (res.data?.success) {
-          dispatch(deleteCart());             
-          form?.reset?.();                    
-          router.refresh();
-          setPlacedOrder(true)
+
+        if (createOrderRes.paymentMethod == "COD") {
+          if (res.data?.success) {
+            setPlacedOrder(res.data.data)
+            dispatch(deleteCart());
+            form?.reset?.();
+            router.refresh();
+          }
         }
+         
+        else {
+          // createOrderRes = res.data?.data = order
+          try {
+            // 1. Create Razorpay Order
+            const razorpayResponse = await axiosClient.post("/api/payment/create-order",{orderId: createOrderRes._id,});
+            const razorpayOrderRes = razorpayResponse.data;    //success, message, razorpayOrder(amount, id, receipt, currency), key
+            
+            // 2. Open Razorpay Checkout
+            const options = {
+              key: razorpayOrderRes.key,
+              amount: razorpayOrderRes.razorpayOrder.amount,
+              currency: razorpayOrderRes.razorpayOrder.currency,
+              name: "Blinko Company",
+              description: "Order Payment",
+              order_id: razorpayOrderRes.razorpayOrder.id,
+
+              handler: async (response) => {
+                try {
+                  // 3. Verify Payment
+                  const verifyResponse = await axiosClient.post("/api/payment/verify-payment",
+                    {
+                      orderId: createOrderRes._id,
+                      razorpay_payment_id: response.razorpay_payment_id,
+                      razorpay_order_id: response.razorpay_order_id,
+                      razorpay_signature: response.razorpay_signature,
+                    }
+                  );
+
+                  
+                  if (verifyResponse.data.success) {
+                    setPlacedOrder(verifyResponse.data?.order);
+                    dispatch(deleteCart());
+                    form?.reset?.();
+                    router.refresh();
+                  }
+
+                } catch (error) {
+                  console.error("Payment Verification Error:", error);
+                  notify(error.response?.data?.message || "Payment verification failed", false);
+                }
+              },
+
+              prefill: {
+                name: user.name,
+                email: user.email,
+                contact: user.phone || "9549448840",
+              },
+
+              theme: {
+                color: "#233a95",
+              },
+            };
+
+            const razorpayInstance = new window.Razorpay(options);
+            razorpayInstance.on("payment.failed", (response) => {
+              console.log("Payment Failed:", response.error);
+              notify("Payment failed. Please try again.", false);
+            });
+            razorpayInstance.open();
+
+          } catch (error) {
+            console.error("Razorpay Error:", error)
+            notify(
+              error.response?.data?.message ||
+              "Unable to initiate payment",
+              false
+            );
+          }
+        }
+
       }
     ).catch(
       (err) => {
@@ -101,10 +182,10 @@ export default function CheckoutPage() {
           </span>
 
           <h1 className="mt-3 text-[28px] font-bold text-[#202435]">
-            Order Placed Successfully!
+            Order placed successfully
           </h1>
 
-          <p className="mt-3 text-[15px] leading-7 text-[#8b90a1]">
+          <p className="mt-3 px-8 text-[15px] text-[#8b90a1]">
             Thank you for shopping with Blinko. Your order has
             been received successfully.
           </p>
@@ -120,11 +201,11 @@ export default function CheckoutPage() {
             </p>
 
             <p className="mt-4 text-[13px] text-[#8b90a1]">
-              {total}
+              {placedOrder.originalTotal}
             </p>
 
             <p className="text-[25px] font-bold text-[#233A95]">
-              ${Number(placedOrder.finalTotal || total).toFixed(2)}
+              ${Number(placedOrder.data?.finalTotal).toFixed(2)}
             </p>
 
           </div>
@@ -372,7 +453,7 @@ export default function CheckoutPage() {
                       Online Payment
                     </p>
                     <p className="mt-1 text-[15px] text-[#8b90a1]">
-                      Coming soon
+                      (UPI, Net Banking, Credit/Debit Cards, Wallets)
                     </p>
                   </div>
 

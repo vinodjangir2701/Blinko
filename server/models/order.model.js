@@ -20,6 +20,7 @@ const orderSchema = new mongoose.Schema(
       },
     ],
 
+
     shippingAddress: {
       name: { type: String, required: true },
       type: { type: String, required: true },
@@ -31,8 +32,8 @@ const orderSchema = new mongoose.Schema(
       pincode: { type: String, required: true },
     },
 
-    
-    originalTotal: { 
+
+    originalTotal: {
       type: Number,
       required: true
     },
@@ -42,7 +43,7 @@ const orderSchema = new mongoose.Schema(
       required: true
     },
 
-    paymentMethod: { 
+    paymentMethod: {
       type: String,
       enum: ["COD", "Online"],
       required: true
@@ -54,10 +55,19 @@ const orderSchema = new mongoose.Schema(
       default: "pending",
     },
 
-    paymentInfo: {
-      gatewayOrderId: String,
-      paymentId: String,
-      signature: String,
+    payment: {
+      razorpay_OrderId: {
+        type: String,
+        default: null,
+      },
+      razorpay_PaymentId: {
+        type: String,
+        default: null,
+      },
+      razorpay_Signature: {
+        type: String,
+        default: null,
+      },
     },
 
     orderStatus: {

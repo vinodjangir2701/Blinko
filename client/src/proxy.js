@@ -31,6 +31,5 @@ export const config = {
     "/checkout/:path*",
     "/wishlist/:path*",
     "/login",
-   
   ],
 };

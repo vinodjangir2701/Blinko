@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { axiosClient } from "@/utils/helper";
+export const instant = false
 
 const getMe = async () => {
 

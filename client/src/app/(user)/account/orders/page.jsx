@@ -67,12 +67,27 @@ export default function OrdersPage() {
     fetchAllOrders();
   }, []);
 
+
+  const deleteOrderHandel = async (orderId) => {
+
+    console.log("Deleting order with ID:", orderId);
+    
+    try {
+      const res = await axiosClient.delete(`api/order/delete/${orderId}`);  
+      if(res.data?.success) {
+        setOrders((prevOrders) =>
+          prevOrders.filter((order) => order._id !== orderId)
+        );
+      }
+    } catch (err) {
+      console.log(err.response?.data || err.message);
+    }
+  };
+
   return (
 
     <main>
-
       <div className="rounded-md bg-white p-4 sm:p-8">
-
         {/* Orders Header */}
         <div className="mb-5 border-b border-[#e5e7ef] pb-4 sm:mb-7 sm:pb-5">
           <h2 className="text-[21px] font-semibold sm:text-[23px]">
@@ -122,12 +137,10 @@ export default function OrdersPage() {
                 label: order.orderStatus,
                 style: "bg-gray-100 text-gray-600",
               };
-
               const totalQty = order.items.reduce(
                 (sum, item) => sum + Number(item.quantity || 0),
                 0
               );
-
               const addr = order.shippingAddress;
 
               return (
@@ -139,7 +152,7 @@ export default function OrdersPage() {
                   {/* Order Header */}
                   <div className="border-b border-[#e5e7ef] bg-[#fafbfc] px-3 py-4 sm:px-5">
 
-                    <div className="flex flex-col gap-3">
+                    <div className="flex justify-between gap-3 ">
 
                       {/* Order Information */}
                       <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-3 sm:gap-5 lg:flex lg:flex-wrap lg:items-center lg:gap-x-10">
@@ -150,7 +163,7 @@ export default function OrdersPage() {
                           </p>
 
                           <p className="mt-1 truncate text-[14px] font-semibold text-[#202435] sm:text-[15px]">
-                            #{order._id.slice(-8).toUpperCase()}
+                            #{order.payment.razorpay_OrderId.split("_").pop() || order._id}
                           </p>
                         </div>
 
@@ -184,7 +197,7 @@ export default function OrdersPage() {
                         </span>
 
                         <span
-                          className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] font-semibold sm:px-5 sm:py-2 sm:text-[14px] ${status.style}`}
+                          className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[13px] font-semibold sm:px-5 sm:py-2 sm:text-[14px] bg-white ${status.style}`}
                         >
                           {status.label}
                         </span>
@@ -297,6 +310,7 @@ export default function OrdersPage() {
                         {(order.orderStatus === "placed" ||
                           order.orderStatus === "confirmed") && (
                             <button
+                              onClick = {() => deleteOrderHandel(order._id)}
                               type="button"
                               className="rounded-lg border border-red-200 px-3 py-2.5 text-[13px] font-semibold text-red-500 transition hover:bg-red-50 sm:px-4 sm:text-[14px]"
                             >
@@ -348,7 +362,6 @@ export default function OrdersPage() {
 
           </div>
         )}
-
       </div>
 
     </main>
