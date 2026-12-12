@@ -146,6 +146,11 @@ const login = async (req, res) => {
     }
 
     const decryptedPassword = cryptr.decrypt(user.password);
+
+    if (password !== decryptedPassword) {
+      return sendUnauthorized(res, "Invalid Password");
+    }
+    
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
     res.cookie('jwtCookie', token, {
@@ -155,9 +160,7 @@ const login = async (req, res) => {
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 दिन (milliseconds में!)
     });
 
-    if (password !== decryptedPassword) {
-      return sendUnauthorized(res, "Invalid Password");
-    }
+    
     return sendSuccess(res, "User logged in successfully", { id: user._id, name: user.name, email: user.email, isVerified: user.isVerified, status: user.status });
 
   } catch (error) {

@@ -2,15 +2,11 @@ const categoryModel = require("../models/category.model");
 const { uniqeImageName } = require("../utils/helper");
 const { parse } = require("csv-parse/sync");
 const AdmZip = require("adm-zip");
-
-
 const fs = require("fs/promises");
 const path = require("path");
 const crypto = require("crypto");
-
-
 const { sendSuccess, sendCreated, sendUpdated, sendNoContent, sendBadRequest, sendUnauthorized, sendForbidden, sendNotFound, sendConflict, sendValidationError, sendServerError, } = require("../utils/response");
-require("dotenv").config();
+
 
 const create = async (req, res) => {
   try {

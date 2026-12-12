@@ -10,7 +10,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const { sendSuccess,sendCreated,sendUpdated,sendNoContent,sendBadRequest,sendUnauthorized,sendForbidden,sendNotFound,sendConflict,sendValidationError,sendServerError, } = require("../utils/response");
-require("dotenv").config();
+
 
 const create = async (req, res) => {
   try {
