@@ -13,6 +13,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { setUser } from "@/Redux/features/userSlice";
 import CartViewBox from "./CartViewBox";
+import AddressSelect from "./AddressSelect";
+import { CgSpinner } from "react-icons/cg";
+import SearchBar from "./SearchBar";
 
 
 const navmenu = [
@@ -78,15 +81,13 @@ export default function Header({ user }) {
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState("");
-  const [search, setSearch] = useState("");
+  
   const locations = ["Jaipur", "Delhi", "Mumbai", "Bengaluru"];
 
-  function handleSearch(e) {
-    e.preventDefault();
-    if (search.trim()) {
-      window.location.href = `/shop?search=${encodeURIComponent(search.trim())}`;
-    }
-  }
+  const showProperAddressIs = selectedLocation?.address
+
+  const [loading, setLoading] = useState(false);
+
 
   useEffect(() => {
     const fetchCategory = async () => {
@@ -137,7 +138,7 @@ export default function Header({ user }) {
               <X size={18} />
             </button>
 
-             
+
 
           </div>
 
@@ -154,31 +155,24 @@ export default function Header({ user }) {
                   Your Location
                 </span>
 
-                <span className="mt-1 block text-[18px] font-semibold text-[#233A95]">
-                  {selectedLocation || "Select a Location"}
+                <span className="mt-1 block text-[18px] w-full truncate font-semibold text-[#233A95]">
+                  {showProperAddressIs || "Select a Location"}
                 </span>
               </div>
 
-              <ChevronDown size={22} className="text-[#233A95]" />
+
             </button>
 
-            {locationOpen && (
-              <div className="absolute left-0 top-full z-50 mt-1 max-h-[200px] w-full overflow-y-auto rounded-lg border bg-white p-2 shadow-xl">
-                {locations.map((location) => (
-                  <button
-                    key={location}
-                    type="button"
-                    onClick={() => {
-                      setSelectedLocation(location);
-                      setLocationOpen(false);
-                    }}
-                    className="block w-full rounded-md px-4 py-3 text-left text-[16px] hover:bg-[#f3f4f7]"
-                  >
-                    {location}
-                  </button>
-                ))}
-              </div>
-            )}
+            {
+              locationOpen &&
+              (
+                <AddressSelect
+                  isOpen={locationOpen}
+                  onClose={() => setLocationOpen(false)}
+                  onSelectLocation={(location) => setSelectedLocation(location)}
+                />
+              )
+            }
 
           </div>
 
@@ -399,55 +393,34 @@ export default function Header({ user }) {
             <div className="relative hidden w-[260px] shrink-0 lg:block">
 
               <button type="button" aria-expanded={locationOpen} onClick={() => setLocationOpen(!locationOpen)} className="flex h-[74px] w-full items-center justify-between rounded-[9px] border border-[#d9d9e9] px-4 text-left">
-                <span>
-                  <span className="block text-[15px] text-[#9b9eaa]">
+
+                <div className="min-w-0 flex-1 ">
+                  <span className="block text-[15px] text-[#374151]">
                     Your Location
                   </span>
-                  <span className="mt-1 block text-[18px] font-semibold text-[#233A95]">
-                    {selectedLocation || "Select a Location"}
-                  </span>
-                </span>
-                <ChevronDown size={22} className="text-[#233A95]" />
+                  <div className="mt-0.5 w-full truncate text-[18px]  font-semibold text-[#233A95]">
+                    {showProperAddressIs || "Select a Location"} 
+                  </div>
+                </div>
+
               </button>
 
-              {locationOpen && (
-                <div className="absolute left-0 top-full z-50 mt-1 w-full rounded-lg border bg-white p-2 shadow-xl">
-                  {locations.map((location) => (
-                    <button
-                      key={location}
-                      type="button"
-                      onClick={() => {
-                        setSelectedLocation(location);
-                        setLocationOpen(false);
-                      }}
-                      className="block w-full rounded-md px-4 py-3 text-left text-sm hover:bg-[#f3f4f7]"
-                    >
-                      {location}
-                    </button>
-                  ))}
-                </div>
-              )}
+              {
+                locationOpen &&
+                (
+                  <AddressSelect
+                    isOpen={locationOpen}
+                    onClose={() => setLocationOpen(false)}
+                    onSelectLocation={(location) => setSelectedLocation(location)}
+                  />
+                )
+              }
+
             </div>
 
             {/* Search */}
-            <form
-              onSubmit={handleSearch}
-              role="search"
-              className="order-3 flex h-[74px] min-w-[200px] flex-1 items-center rounded-[9px] bg-[#f3f4f7] px-4 lg:order-none"
-            >
-              <input
-                type="search"
-                name="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search for products..."
-                aria-label="Search products"
-                className="h-full min-w-0 flex-1 bg-transparent text-[18px] outline-none placeholder:text-[#9297a8]"
-              />
-              <button type="submit" aria-label="Search" className="ml-3 shrink-0">
-                <Search size={26} strokeWidth={1.8} className="text-[#34445c]" />
-              </button>
-            </form>
+             
+            <SearchBar/>
 
             {/* Actions */}
             <div className="flex w-[240px] shrink-0 items-center justify-center gap-1 sm:gap-5">

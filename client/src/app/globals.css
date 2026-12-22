@@ -246,3 +246,9 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #233A95;
 }
+
+
+
+#razorpay-checkout-v2-container{
+  height: 80% !important;
+}

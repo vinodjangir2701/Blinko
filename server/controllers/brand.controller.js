@@ -67,8 +67,8 @@ const read = async (req, res) => {
       filter.name = query.name;
     }
     // category_slug filter
-    if (query.category_slug) {
-      const category = await CategoryModel.findOne({slug: query.category_slug});
+    if (query.category) {
+      const category = await CategoryModel.findOne({slug: query.category});
       if(category) filter.categoryIds = category._id;
     }
     
@@ -77,7 +77,7 @@ const read = async (req, res) => {
     const skip = parseInt((page - 1) * limit);
     
 
-    const brand = await brandModel.find(filter).skip(skip).limit(limit).populate("categoryIds", "_id name slug image");;
+    const brand = await brandModel.find(filter).sort({ name: 1 }).skip(skip).limit(limit).populate("categoryIds", "_id name slug image");;
     const brandCount = await brandModel.countDocuments(filter);
     if(!brand){
       return sendNotFound(res, "Brand not found");

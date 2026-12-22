@@ -532,7 +532,7 @@ export default function EditProduct({ params }) {
               <label
                 htmlFor="thumbnailImage"
                 className="cursor-pointer border-2 border-dashed border-gray-300 rounded-xl p-10 text-center hover:border-sky-400 transition
-                                   h-full flex flex-col items-center justify-center"
+                 h-full flex flex-col items-center justify-center"
               >
                 <CloudUpload size={36} className="mb-3 text-gray-400" />
 

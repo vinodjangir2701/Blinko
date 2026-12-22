@@ -26,6 +26,7 @@ import {
   getColor,
 } from "@/api/apicall";
 import Spinner from "@/app/components/users/Spinner";
+import { useSearchParams } from "next/navigation";
 
 // Initial filter state
 const emptyFilters = {
@@ -38,6 +39,7 @@ const emptyFilters = {
 };
 
 export default function Shop() {
+
   // Product data
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -366,29 +368,29 @@ export default function Shop() {
 
     ...(filters.minPrice !== ""
       ? [{
-          key: "minPrice",
-          value: filters.minPrice,
-          label: `Min: ₹${filters.minPrice}`,
-        }]
+        key: "minPrice",
+        value: filters.minPrice,
+        label: `Min: ₹${filters.minPrice}`,
+      }]
       : []),
 
     ...(filters.maxPrice !== ""
       ? [{
-          key: "maxPrice",
-          value: filters.maxPrice,
-          label: `Max: ₹${filters.maxPrice}`,
-        }]
+        key: "maxPrice",
+        value: filters.maxPrice,
+        label: `Max: ₹${filters.maxPrice}`,
+      }]
       : []),
 
     ...(filters.availability
       ? [{
-          key: "availability",
-          value: filters.availability,
-          label:
-            filters.availability === "in-stock"
-              ? "In Stock"
-              : "Out of Stock",
-        }]
+        key: "availability",
+        value: filters.availability,
+        label:
+          filters.availability === "in-stock"
+            ? "In Stock"
+            : "Out of Stock",
+      }]
       : []),
   ];
 
@@ -426,6 +428,27 @@ export default function Shop() {
     3: "grid-cols-2 sm:grid-cols-3",
     4: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4",
   };
+
+
+
+  const searchParams = useSearchParams();
+  const searchdata = searchParams.get('search')
+
+
+  useEffect(() => {
+    const fetchSearchProduct = async () => {
+      const response = await getProduct({
+        search: searchdata,
+        status: true,
+      });
+      setProducts(response?.products || []);
+    }
+ 
+    fetchSearchProduct();
+
+  }, [searchdata]);
+
+
 
   return (
     <main className="mx-auto w-full max-w-[1400px] px-3 pb-10 sm:px-4 sm:pb-12">
@@ -511,11 +534,10 @@ export default function Shop() {
                     type="button"
                     aria-label={`Show ${column} column layout`}
                     onClick={() => setLayout(column)}
-                    className={`hidden transition sm:block ${
-                      column === layout
+                    className={`hidden transition sm:block ${column === layout
                         ? "text-[#202435]"
                         : "text-[#c2c5d2] hover:text-[#202435]"
-                    }`}
+                      }`}
                   >
                     <Icon size={20} />
                   </button>
@@ -649,81 +671,81 @@ export default function Shop() {
 
           {/* Products */}
           {
-          
-          loading ? 
-          
-          (
-            <div className="flex min-h-[300px] flex-col items-center justify-center gap-3">
-              <Loader2
-                size={30}
-                className="animate-spin text-[#29bdf2]"
-              />
 
-              <p className="text-sm text-[#8b90a1]">
-                Loading products...
-              </p>
-            </div>
-          ) 
-          
-          : error ? 
-          
-          (
-            <div className="flex min-h-[250px] flex-col items-center justify-center rounded-lg border border-[#e5e7ef] p-5 text-center">
-              <p className="text-sm text-[#e31845]">
-                {error}
-              </p>
+            loading ?
 
-              <button
-                type="button"
-                onClick={() => window.location.reload()}
-                className="mt-4 rounded-lg bg-[#29bdf2] px-5 py-2.5 text-sm font-medium text-white"
-              >
-                Try Again
-              </button>
-            </div>
-          ) :
-          
-          paginatedProducts.length > 0 ? 
-          
-          (
-            <div className={`grid ${gridClasses[layout] || gridClasses[4]}`}>
-              {paginatedProducts.map((product) => (
-                <ProductCard
-                  key={product._id}
-                  product={product}
-                  meta={meta}
-                />
+              (
+                <div className="flex min-h-[300px] flex-col items-center justify-center gap-3">
+                  <Loader2
+                    size={30}
+                    className="animate-spin text-[#29bdf2]"
+                  />
 
-              ))}
-            </div>
-          ) 
-          
-          : 
-          
-          (
-            <div className="flex min-h-[300px] flex-col items-center justify-center rounded-lg border border-dashed border-[#e5e7ef] px-5 py-10 text-center">
+                  <p className="text-sm text-[#8b90a1]">
+                    Loading products...
+                  </p>
+                </div>
+              )
 
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#f7f8fb]">
-                <Search size={28} className="text-[#8b90a1]" />
-              </div>
+              : error ?
 
-              <h3 className="text-lg font-semibold text-[#202435]">
-                No products found
-              </h3>
+                (
+                  <div className="flex min-h-[250px] flex-col items-center justify-center rounded-lg border border-[#e5e7ef] p-5 text-center">
+                    <p className="text-sm text-[#e31845]">
+                      {error}
+                    </p>
 
-              <p className="mt-2 max-w-[300px] text-sm text-[#8b90a1]">
-                Try changing your filters or search with different options.
-              </p>
+                    <button
+                      type="button"
+                      onClick={() => window.location.reload()}
+                      className="mt-4 rounded-lg bg-[#29bdf2] px-5 py-2.5 text-sm font-medium text-white"
+                    >
+                      Try Again
+                    </button>
+                  </div>
+                ) :
 
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="mt-5 rounded-lg bg-[#29bdf2] px-5 py-2.5 text-sm font-medium text-white"
-              >
-                Clear All Filters
-              </button>
-            </div>
-          )}
+                paginatedProducts.length > 0 ?
+
+                  (
+                    <div className={`grid ${gridClasses[layout] || gridClasses[4]}`}>
+                      {paginatedProducts.map((product) => (
+                        <ProductCard
+                          key={product._id}
+                          product={product}
+                          meta={meta}
+                        />
+
+                      ))}
+                    </div>
+                  )
+
+                  :
+
+                  (
+                    <div className="flex min-h-[300px] flex-col items-center justify-center rounded-lg border border-dashed border-[#e5e7ef] px-5 py-10 text-center">
+
+                      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#f7f8fb]">
+                        <Search size={28} className="text-[#8b90a1]" />
+                      </div>
+
+                      <h3 className="text-lg font-semibold text-[#202435]">
+                        No products found
+                      </h3>
+
+                      <p className="mt-2 max-w-[300px] text-sm text-[#8b90a1]">
+                        Try changing your filters or search with different options.
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={clearAllFilters}
+                        className="mt-5 rounded-lg bg-[#29bdf2] px-5 py-2.5 text-sm font-medium text-white"
+                      >
+                        Clear All Filters
+                      </button>
+                    </div>
+                  )}
 
           {/* Pagination */}
           {!loading && !error && totalPages > 1 && (
@@ -762,11 +784,10 @@ export default function Shop() {
                       key={page}
                       type="button"
                       onClick={() => setCurrentPage(page)}
-                      className={`h-9 min-w-9 rounded-full border px-2 text-xs transition sm:text-sm ${
-                        currentPage === page
+                      className={`h-9 min-w-9 rounded-full border px-2 text-xs transition sm:text-sm ${currentPage === page
                           ? "border-[#29bdf2] bg-[#29bdf2] text-white"
                           : "border-[#e5e7ef] text-[#202435] hover:border-[#29bdf2]"
-                      }`}
+                        }`}
                     >
                       {page}
                     </button>
@@ -800,17 +821,15 @@ export default function Shop() {
       ================================== */}
 
       <div
-        className={`fixed inset-0 z-[100] lg:hidden ${
-          filterOpen ? "" : "pointer-events-none"
-        }`}
+        className={`fixed inset-0 z-[100] lg:hidden ${filterOpen ? "" : "pointer-events-none"
+          }`}
         aria-hidden={!filterOpen}
       >
         {/* Dark Overlay */}
         <div
           onClick={() => setFilterOpen(false)}
-          className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${
-            filterOpen ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ${filterOpen ? "opacity-100" : "opacity-0"
+            }`}
         />
 
         {/* Bottom Sheet */}
@@ -818,11 +837,10 @@ export default function Shop() {
           role="dialog"
           aria-modal="true"
           aria-label="Filters"
-          className={`absolute inset-x-0 bottom-0 flex h-[55vh] flex-col rounded-t-2xl bg-white shadow-2xl transition-transform duration-300 ease-out ${
-            filterOpen
+          className={`absolute inset-x-0 bottom-0 flex h-[55vh] flex-col rounded-t-2xl bg-white shadow-2xl transition-transform duration-300 ease-out ${filterOpen
               ? "translate-y-0"
               : "translate-y-full"
-          }`}
+            }`}
         >
 
           {/* Header */}

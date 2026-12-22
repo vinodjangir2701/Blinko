@@ -62,12 +62,19 @@ const create = async (req, res) => {
 const read = async (req, res) => {
   try {
     const query = req.query;
-
     const limit = query.limit === "all" ? 0 : parseInt(query.limit) || 10;
     const page = query.page ? parseInt(query.page) : 1;
     const skip = parseInt((page - 1) * limit);
 
     const filter = {};
+
+    // Product Search
+    if (query.search) {
+      filter.name = {
+        $regex: query.search,                   // name: {$regex : search, $option: "i"}
+        $options: "i"
+      };
+    }
 
     if (query.status) {
       filter.status = query.status === "true";
@@ -96,16 +103,16 @@ const read = async (req, res) => {
       if (query.max_discount) filter.discountPercentage.$lte = Number(query.max_discount);
     }
 
-    if (query.color_slug) {
-      const color = await colorModel.findOne({ slug: query.color_slug });
+    if (query.color) {
+      const color = await colorModel.findOne({ slug: query.color });
       if (color) filter.colorIds = color._id;
     }
-    if (query.category_slug) {
-      const category = await categoryModel.findOne({ slug: query.category_slug });
+    if (query.category) {
+      const category = await categoryModel.findOne({ slug: query.category});
       if (category) filter.categoryIds = category._id;
     }
-    if (query.brand_slug) {
-      const brand = await brandModel.findOne({ slug: query.brand_slug });
+    if (query.brand) {
+      const brand = await brandModel.findOne({ slug: query.brand });
       if (brand) filter.brandId = brand._id;
     }
 
@@ -211,9 +218,7 @@ const updateProduct = async (req, res) => {
     const id = req.params.id;
     const thumbnail = req.files?.thumbnail;
 
-     
     const images = req.files?.images ? (Array.isArray(req.files.images) ? req.files.images : [req.files.images]) : [];
-  
 
     const product = await productModel.findById(id);
     if (!product) return sendNotFound(res, "product not found")
@@ -273,13 +278,13 @@ const deleteImage = async (req, res) => {
 
     const { imagename } = req.body;
     const { id } = req.params;
- 
+
     if (!imagename) return sendBadRequest(res, "image name not found");
     const product = await productModel.findById(id);
-    if (!product) return sendNotFound(res, "product not found");
+    if (!product.images.includes(imagename)) return sendNotFound(res, "image not found");
 
     await productModel.updateOne({ _id: product.id }, { $pull: { images: imagename } });
-    await fs.unlink(`${process.cwd()}/public/product/${imagename}`);
+    await fs.unlink(path.join(process.cwd(), "public", "product", path.basename(imagename))).catch(() => { });
     return sendSuccess(res, "image deleted successfully", { images: product.images });
 
   } catch (error) {
@@ -287,14 +292,13 @@ const deleteImage = async (req, res) => {
   }
 }
 
-
 const bulkCreateProduct = async (req, res) => {
   const savedImagePaths = [];
   try {
     const csvFile = req.files?.csvFile;
     const zipFile = req.files?.zipFile;
 
-     
+
     if (!csvFile || !zipFile) {
       return sendBadRequest(
         res,
@@ -373,7 +377,7 @@ const bulkCreateProduct = async (req, res) => {
       );
     }
 
-    const uploadPath = path.join(process.cwd(),"public","brand");
+    const uploadPath = path.join(process.cwd(), "public", "brand");
     await fs.mkdir(uploadPath, { recursive: true });
 
     const productsToInsert = [];
@@ -420,7 +424,7 @@ const bulkCreateProduct = async (req, res) => {
   } catch (error) {
     await Promise.all(
       savedImagePaths.map((imagePath) =>
-        fs.unlink(imagePath).catch(() => {})
+        fs.unlink(imagePath).catch(() => { })
       )
     );
 
@@ -447,17 +451,16 @@ const bulkCreateProduct = async (req, res) => {
       error.message
     );
   }
-}; 
-
+};
 
 const deleteSelectedProduct = async (req, res) => {
   try {
     let { selectedIds } = req.body;
     if (!Array.isArray(selectedIds) || selectedIds.length === 0) return sendBadRequest(res, "Please select at least one product");
- 
+
     const deleteSelectedProduct = await productModel.deleteMany({ _id: { $in: selectedIds } });
     return sendNoContent(res, `${deleteSelectedProduct.deletedCount} Product(s) deleted successfully`);
-     
+
   } catch (error) {
     return sendServerError(res, "Internal Server Error", error.message);
   }

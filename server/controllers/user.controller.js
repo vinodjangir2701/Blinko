@@ -168,7 +168,6 @@ const login = async (req, res) => {
   }
 }
 
-
 const getUser = async (req, res) => {
   res.status(200).json({
     success: true,

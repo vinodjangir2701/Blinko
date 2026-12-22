@@ -115,7 +115,7 @@ export default function CategorySection() {
         <Slider {...settings}>
           
 
-          {categories.map((category) => (
+          {categories?.map((category) => (
             <div key={category._id} className="px-1 py-3">
               <a
                 href="#"

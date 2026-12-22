@@ -163,7 +163,7 @@ export default function OrdersPage() {
                           </p>
 
                           <p className="mt-1 truncate text-[14px] font-semibold text-[#202435] sm:text-[15px]">
-                            #{order.payment.razorpay_OrderId.split("_").pop() || order._id}
+                            #{order.payment.razorpay_OrderId?.split("_").pop() || order._id}
                           </p>
                         </div>
 

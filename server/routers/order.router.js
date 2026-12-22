@@ -5,6 +5,6 @@ const { createOrder, getAllOrder, deleteOrder, getSingleOrder, updateOrder } = r
 orderRouter.post("/create", authUser, createOrder);
 orderRouter.get("/read", authUser, getAllOrder);
 orderRouter.delete("/delete/:orderId", authUser, deleteOrder);
-orderRouter.put("/update/:orderId", authUser, updateOrder);
+orderRouter.put("/update/:orderId", authUser, authorizeRoles("admin"), updateOrder);
 
 module.exports = orderRouter;

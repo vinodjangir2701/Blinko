@@ -4,20 +4,13 @@ const cors = require('cors');
 const app = express();
 let cookieParser = require('cookie-parser')
 const mongoose = require('mongoose');
-
-const dns = require('node:dns');
-dns.setServers([
-  "8.8.8.8",
-  "8.8.4.4",
-  "10.194.244.179",
-  "192.168.0.1"
-]);
-
+const helmet = require('helmet');
 
 app.use(express.json());
+app.use(helmet())
 app.use(cors({
-  origin: "http://localhost:3000",  // exact domain you will make the request from
-  credentials: true                 // for cookies to work 
+  origin: process.env.CLIENT_URL,   
+  credentials: true                  
 }));
 
 app.get("/", (res, req) => {
@@ -34,8 +27,8 @@ app.use("/api/product", require("./routers/product.router.js"));
 app.use("/api/auth", require("./routers/user.router.js"));
 app.use("/api/cart", require("./routers/cart.router.js"));
 app.use("/api/order", require("./routers/order.router.js"));
-
 app.use("/api/payment", require("./routers/payment.router.js"))
+app.use("/api/location", require("./routers/location.router"));
 
 
 app.listen(process.env.PORT || 5000, () => {
@@ -50,9 +43,3 @@ mongoose.connect(process.env.MONGO_URL || process.env.MONGODB_URI).then(() => {
     console.error("MongoDB Connection Error:", error);
   }
 );
-
-
- 
-
-
-

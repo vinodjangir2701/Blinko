@@ -26,9 +26,6 @@ function Section({ title, open, onToggle, children }) {
 
 export default function ShopFilter({ categories = [], brands = [], colors = [], filters,  onFilterChange, onClear, }) {
 
-
-   
-
   const [expanded, setExpanded] = useState({
     category: true,
     brand: true,
@@ -245,8 +242,6 @@ export default function ShopFilter({ categories = [], brands = [], colors = [], 
           </button>
         </div>
       </Section>
-
-
 
     </div>
   );

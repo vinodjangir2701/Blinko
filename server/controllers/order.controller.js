@@ -152,7 +152,7 @@ const deleteOrder = async (req, res) => {
 
   const { orderId } = req.params;
   try {
-    const order = await OrderModel.findByIdAndDelete(orderId);
+    const order = await OrderModel.findOneAndDelete({ _id: orderId, user: req.user._id });
     if (!order) {
       return sendNotFound(res, "Order not found");
     }

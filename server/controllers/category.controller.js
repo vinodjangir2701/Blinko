@@ -68,8 +68,7 @@ const read = async (req, res) => {
     const page = query.page ? parseInt(query.page) : 1;
     const skip =  (page - 1) * limit;
 
-
-    const category = await categoryModel.find(filter).skip(skip).limit(limit);
+    const category = await categoryModel.find(filter).sort({ name: 1 }).skip(skip).limit(limit);
     const cateCount = await categoryModel.countDocuments(filter);
 
     if (!category) {

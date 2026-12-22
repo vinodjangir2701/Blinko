@@ -10,7 +10,7 @@ const createRazorpayOrder = async (req, res) => {
     const { orderId } = req.body;
 
     // Find existing MongoDB order
-    const order = await OrderModel.findById(orderId);
+    const order = await OrderModel.findOne({ _id: orderId, user: req.user._id });
 
     if (!order) {
       return res.status(404).json({
@@ -91,7 +91,7 @@ const verifyRazorpayPayment = async (req, res) => {
     }
 
     // Find order using Razorpay Order ID
-    const order = await OrderModel.findOne({ "payment.razorpay_OrderId": razorpay_order_id, });
+    const order = await OrderModel.findOne({ "payment.razorpay_OrderId": razorpay_order_id, user: req.user._id });
 
 
     if (!order) {

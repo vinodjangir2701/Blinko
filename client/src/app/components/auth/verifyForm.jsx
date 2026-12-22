@@ -16,7 +16,6 @@ export default function Verified() {
   const [timeLeft, setTimeLeft] = useState(0);
   const [userEmail, setUserEmail] = useState("");
 
-
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
 
@@ -114,9 +113,6 @@ export default function Verified() {
   }, [fetchOtpExpireTime]);
 
 
-
-
-
   const resendOtpHandeler = () => {
     axiosClient.patch("api/auth/resendOtp", { email })
       .then((res) => {
@@ -129,11 +125,6 @@ export default function Verified() {
       });
   }
 
-
-
-
-
-
   useEffect(() => {
     if (timeLeft <= 0) return;
     const timer = setInterval(() => {
@@ -144,7 +135,6 @@ export default function Verified() {
       clearInterval(timer);
     };
   }, [timeLeft > 0])
-
 
   const totalSeconds = Math.floor(timeLeft / 1000);
   const mm = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
@@ -284,7 +274,7 @@ export default function Verified() {
           {/* Resend OTP */}
           <div className="mt-7 text-center">
             <p className="text-[15px] text-[#777E90]">
-              Didn't receive the code?
+              Didnt receive the code?
             </p>
             <button
               type="button"
