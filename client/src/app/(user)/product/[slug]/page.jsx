@@ -59,7 +59,7 @@ export default function ProductDetailPage() {
 
 
 
-  const imageBaseUrl = 'http://localhost:5000/product/';
+  const imageBaseUrl = `${process.env.NEXT_PUBLIC_BASE_API_URL}product/`;
   const { slug } = useParams();
   const [product, setProduct] = useState([]);
   const [tab, setTab] = useState(0);

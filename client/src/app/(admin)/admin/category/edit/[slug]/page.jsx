@@ -148,7 +148,7 @@ export default function EditCategory({params}) {
         </div>
 
         <Image
-          src={`http://localhost:5000/category/${imageName}`}
+          src={`${process.env.NEXT_PUBLIC_BASE_API_URL}category/${imageName}`}
           width={200}
           height={200}
           alt="category"

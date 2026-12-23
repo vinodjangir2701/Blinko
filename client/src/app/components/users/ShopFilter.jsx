@@ -188,14 +188,14 @@ export default function ShopFilter({ categories = [], brands = [], colors = [], 
       <Section title="Colors" open={expanded.color} onToggle={() => toggleSection("color")} >
         <div className="flex flex-wrap gap-3">
           {colors.map((color) => {
-            const selected = (filters?.colors || []).includes(color.name);
+            const selected = (filters?.colors || []).includes(color._id);
             return (
               <button
-                key={color.name}
+                key={color._id}
                 type="button"
                 title={color.name}
                 aria-label={color.name}
-                onClick={() => toggleArrayValue("colors", color.name)}
+                onClick={() => toggleArrayValue("colors", color._id)}
                 className={`flex h-8 w-8 items-center justify-center rounded-full border ${selected
                   ? "border-[#29bdf2] ring-2 ring-[#29bdf2] ring-offset-2"
                   : "border-[#e5e7ef]"

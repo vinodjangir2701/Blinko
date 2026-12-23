@@ -95,7 +95,7 @@ export default function ColorProductsModal({ color, productIds }) {
                       rounded-lg bg-slate-50"
                     >
                       <Image
-                        src={"http://localhost:5000/product/" + product.thumbnail}
+                        src={`${process.env.NEXT_PUBLIC_BASE_API_URL}product/${product.thumbnail}`}
                         alt={product.name}
                         className="h-full w-full object-cover"
                         width={100}

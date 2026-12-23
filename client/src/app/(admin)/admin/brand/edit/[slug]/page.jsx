@@ -208,7 +208,7 @@ export default function EditBrand({ params }) {
         </div>
 
         <Image
-          src={`http://localhost:5000/brand/${imageName}`}
+          src={`${process.env.NEXT_PUBLIC_BASE_API_URL}brand/${imageName}`}
           width={200}
           height={200}
           alt="brand"

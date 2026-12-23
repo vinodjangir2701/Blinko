@@ -150,17 +150,19 @@ const login = async (req, res) => {
     if (password !== decryptedPassword) {
       return sendUnauthorized(res, "Invalid Password");
     }
-    
+
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
     res.cookie('jwtCookie', token, {
       httpOnly: true,
       secure: false,
+      // domain: ".vninepik.com",
+      // path: "/",
       sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 दिन (milliseconds में!)
     });
 
-    
+
     return sendSuccess(res, "User logged in successfully", { id: user._id, name: user.name, email: user.email, isVerified: user.isVerified, status: user.status });
 
   } catch (error) {
@@ -180,6 +182,8 @@ const logout = async (req, res) => {
   res.clearCookie("jwtCookie", {
     httpOnly: true,
     secure: false,
+    // domain: ".vninepik.com",
+    // path: "/",
     sameSite: "lax",
   });
   return res.status(200).json({ success: true, message: "User Logout" });
@@ -255,7 +259,7 @@ const deleteAddress = async (req, res) => {
       return sendBadRequest(res, "Invalid address id");
     }
 
-    const result = await userModel.updateOne({ _id: id },{ $pull: { addresses: { _id: addressId } } });
+    const result = await userModel.updateOne({ _id: id }, { $pull: { addresses: { _id: addressId } } });
 
     if (result.modifiedCount === 0) {
       return sendNotFound(res, "Address not found");

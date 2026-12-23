@@ -8,7 +8,7 @@ import React from 'react'
 export default function DeleteBtn({ id, name, deletetype, onDeleted }) {
   const router = useRouter();
   function delCatHandeler(id) {
-    axios.delete(`http://localhost:5000/api/${deletetype}/delete/${id}`, {withCredentials: true}).then(
+    axios.delete(`${process.env.NEXT_PUBLIC_BASE_API_URL}api/${deletetype}/delete/${id}`, {withCredentials: true}).then(
       (response) => {
         if (response.data.success) {
           notify(name + " deleted", response.data?.success)

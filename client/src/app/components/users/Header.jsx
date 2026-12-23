@@ -210,7 +210,7 @@ export default function Header({ user }) {
                     className="flex items-center gap-5 border-b border-[#e5e7ef] px-5 py-4 text-[17px] text-[#303446] hover:bg-[#f7f8fb]"
                   >
                     <Image
-                      src={`http://localhost:5000/category/${category.image}`}
+                      src={`${process.env.NEXT_PUBLIC_BASE_API_URL}category/${category.image}`}
                       alt={category.name}
                       width={28}
                       height={28}
@@ -375,7 +375,7 @@ export default function Header({ user }) {
           <div className="flex min-h-[100px] max-w-[1400px] mx-auto flex-wrap items-center justify-between gap-5 py-2 lg:flex-nowrap lg:gap-6">
             <Link href="/" className="flex shrink-0 flex-col items-start">
               <Image
-                src="http://localhost:3000/logo.svg"
+                src="/logo.svg"
                 alt="Blinko"
                 width={160}
                 height={60}
@@ -579,7 +579,7 @@ export default function Header({ user }) {
                         <div className='flex items-center gap-4'>
                           <Image
                             className="h-6 w-6 block"
-                            src={'http://localhost:5000/category/' + category.image}
+                            src={`${process.env.NEXT_PUBLIC_BASE_API_URL}category/${category.image}`}
                             alt=""
                             width={30}
                             height={30}

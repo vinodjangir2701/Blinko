@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint"
   },
@@ -26,10 +26,11 @@
     "react-slick": "^0.31.0",
     "react-toastify": "^11.1.0",
     "recharts": "^3.10.1",
-    "slick-carousel": "^2.0.0"
+    "slick-carousel": "^2.0.0",
+    "swiper": "^14.5.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
+    "@tailwindcss/postcss": "^4.3.5",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",

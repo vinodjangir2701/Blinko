@@ -182,21 +182,21 @@ export default function EditProduct({ params }) {
       SetTopSelling(products?.top_Selling);
       SetProductStatus(products?.status);
       setDbImages(products?.images || []);
-      setThumbnail({ file: products?.thumbnail, preview: products?.thumbnail ? 'http://localhost:5000/product/' + products?.thumbnail : " " });
+      setThumbnail({ file: products?.thumbnail, preview: products?.thumbnail ? `${process.env.NEXT_PUBLIC_BASE_API_URL}product/${products?.thumbnail}` : " " });
 
 
       const selectCategory = (products?.categoryIds || [])
         .map((item) => {
           const categoryId = typeof item === "object" ? item._id : item;
           const category = categories?.find((cat) => cat._id === categoryId);
-          return category ? { value: category._id, label: category.name, image: `http://localhost:5000/category/${category?.image}`, } : null;
+          return category ? { value: category._id, label: category.name, image: `${process.env.NEXT_PUBLIC_BASE_API_URL}category/${category?.image}`, } : null;
         }).filter(Boolean);
       setSelectedCategorys(selectCategory);
       setCategoryIds(selectCategory.map((item) => item.value));
 
 
       const brand = brands?.find((brand) => brand._id === products?.brandId?._id);
-      const selectBrand = brand ? [{ value: brand._id, label: brand.name, image: `http://localhost:5000/brand/${brand?.image}`, }] : [];
+      const selectBrand = brand ? [{ value: brand._id, label: brand.name, image: `${process.env.NEXT_PUBLIC_BASE_API_URL}brand/${brand?.image}`, }] : [];
       setSelectedBrands(selectBrand);
       setBrandId(selectBrand.map((item) => item.value));
 
@@ -419,7 +419,7 @@ export default function EditProduct({ params }) {
                     {
                       value: brand._id,
                       label: brand.name,
-                      image: `http://localhost:5000/brand/${brand.image}`,
+                      image: `${process.env.NEXT_PUBLIC_BASE_API_URL}brand/${brand.image}`,
                     }
                   ))
                 }
@@ -459,7 +459,7 @@ export default function EditProduct({ params }) {
                     {
                       value: category._id,
                       label: category.name,
-                      image: `http://localhost:5000/category/${category.image}`,
+                      image: `${process.env.NEXT_PUBLIC_BASE_API_URL}category/${category.image}`,
                     }
                   ))
                 }
@@ -659,7 +659,7 @@ export default function EditProduct({ params }) {
             dbimages && dbimages?.map((image, index) => (
               <div key={index} className="relative group">
                 <Image
-                  src={`http://localhost:5000/product/${image}`}
+                  src={`${process.env.NEXT_PUBLIC_BASE_API_URL}product/${image}`}
                   alt="image-preview"
                   className="w-full h-36 object-cover rounded-lg border border-gray-200"
                   unoptimized

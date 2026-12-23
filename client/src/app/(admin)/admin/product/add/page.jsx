@@ -314,7 +314,7 @@ export default function AddProduct() {
                     {
                       value: brand._id,
                       label: brand.name,
-                      image: `http://localhost:5000/brand/${brand.image}`,
+                      image: `${process.env.NEXT_PUBLIC_BASE_API_URL}brand/${brand.image}`,
                     }
                   ))
                 }
@@ -350,7 +350,7 @@ export default function AddProduct() {
                     {
                       value: category._id,
                       label: category.name,
-                      image: `http://localhost:5000/category/${category.image}`,
+                      image: `${process.env.NEXT_PUBLIC_BASE_API_URL}category/${category.image}`,
                     }
                   ))
                 }

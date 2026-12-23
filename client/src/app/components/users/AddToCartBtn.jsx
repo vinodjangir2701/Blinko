@@ -33,7 +33,7 @@ export default function AddToCartBtn({ product, inStock, ProductImgBaseUrl }) {
                   })
                 )
               }
-              className={`flex h-[44px] sm:h-[54px] w-full items-center justify-center gap-2 rounded-full border px-2 sm:px-8 text-[18px] font-medium transition-all duration-200
+              className={`flex h-10 sm:h-12 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-2 text-[13px] sm:text-[15px] font-medium transition-all duration-200
                   ${selectedCart
                   ? "cursor-not-allowed border-gray-200 bg-gray-200 text-gray-500"
                   : "border-[#29bdf2] bg-white text-[#29bdf2] hover:border-[#233A95] hover:bg-[#233A95] hover:text-white group-hover:border-[#233A95] group-hover:bg-[#233A95] group-hover:text-white"
@@ -55,7 +55,7 @@ export default function AddToCartBtn({ product, inStock, ProductImgBaseUrl }) {
           ) : (
             <Link
               href={`/product/${slug || _id}`}
-              className="flex h-[44px] sm:h-[54px] w-full items-center justify-center rounded-full border border-[#29bdf2] text-[17px] font-medium text-[#29bdf2] transition hover:bg-[#233A95] hover:text-white"
+              className="flex h-10 sm:h-12 w-full items-center justify-center rounded-full border border-[#29bdf2] text-[13px] sm:text-[15px] font-medium text-[#29bdf2] transition hover:bg-[#233A95] hover:text-white"
             > Read more
             </Link>
           )}

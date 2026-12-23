@@ -233,7 +233,7 @@ export default function SearchBar() {
                     {/* Image Placeholder */}
                     <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-lg bg-[#f3f4f7]">
                       <Image
-                        src={`http://localhost:5000/product/`+product?.thumbnail}  
+                        src={`${process.env.NEXT_PUBLIC_BASE_API_URL}product/${product?.thumbnail}`}
                         alt={product.name}
                         width={100}
                         height={100}

@@ -67,55 +67,71 @@ export default function Shop() {
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Fetch all data
+  // URL से ?search= और ?category= पढ़ो
+  const searchParams = useSearchParams();
+  const searchText = searchParams.get("search") || "";
+  const categorySlug = searchParams.get("category") || "";
+
+
+
+
+
+  // Filter के options: सिर्फ़ एक बार
+  useEffect(() => {
+    const fetchOptions = async () => {
+      const [categoryResponse, brandResponse, colorResponse] = await Promise.all([
+        getCategory({ limit: "all" }),
+        getBrand({ limit: "all" }),
+        getColor({ limit: "all" }),
+      ]);
+      setCategories(categoryResponse?.categories || []);
+      setBrands(brandResponse?.brands || []);
+      setColors(colorResponse?.colors || []);
+    };
+    fetchOptions();
+  }, []);
+
+
+
+
+  // Products: पहली बार और search बदलने पर
   useEffect(() => {
     let isMounted = true;
 
-    const fetchShopData = async () => {
-      try {
-        setLoading(true);
-        setError("");
-
-        const [
-          productResponse,
-          categoryResponse,
-          brandResponse,
-          colorResponse,
-        ] = await Promise.all([
-          getProduct({ limit: "all" }),
-          getCategory({ limit: "all" }),
-          getBrand({ limit: "all" }),
-          getColor({ limit: "all" }),
-        ]);
-
-        if (!isMounted) return;
-
-        setProducts(productResponse?.products || []);
-        setMeta(productResponse?.meta || {});
-
-        setCategories(categoryResponse?.categories || []);
-        setBrands(brandResponse?.brands || []);
-        setColors(colorResponse?.colors || []);
-
-      } catch (err) {
-        console.error("Shop data fetching error:", err);
-
-        if (isMounted) {
-          setError("Unable to load shop data. Please try again.");
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
+    const fetchProducts = async () => {
+      setLoading(true);
+      setError("");
+      const response = await getProduct({ limit: "all", search: searchText });
+      if (!isMounted) return;
+      if (!response) setError("Unable to load shop data. Please try again.");
+      setProducts(response?.products || []);
+      setMeta(response?.meta || {});
+      setLoading(false);
     };
-
-    fetchShopData();
+    fetchProducts();
 
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [searchText]);
+
+
+
+
+
+  // /shop?category=slug से आने पर वो category select करो
+  useEffect(() => {
+    if (categories.length === 0) return;
+    const match = categories.find((c) => c.slug === categorySlug);
+    //eslint-disable-next-line
+    setFilters((previous) => ({
+      ...previous,
+      categories: categorySlug ? [match?._id || categorySlug] : [],
+    }));
+  }, [categorySlug, categories]);
+
+
+
 
   // Lock background scrolling and handle Escape / desktop resize
   useEffect(() => {
@@ -150,45 +166,22 @@ export default function Shop() {
     };
   }, [filterOpen]);
 
+
+
   // Reset pagination when filters, sorting or page size changes
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setCurrentPage(1);
   }, [filters, sortBy, showCount]);
 
-  // Get IDs from category / brand relationships
-  const getRelationIds = (value) => {
-    if (!value) return [];
+  // value object हो या सीधी ID, दोनों से ID निकालो
+  const getId = (item) => String(item?._id || item);
 
-    const values = Array.isArray(value) ? value : [value];
 
-    return values
-      .map((item) => {
-        if (typeof item === "object") {
-          return String(item?._id || item?.id || "");
-        }
 
-        return String(item);
-      })
-      .filter(Boolean);
-  };
 
-  // Get names from product relationships
-  const getRelationNames = (value) => {
-    if (!value) return [];
 
-    const values = Array.isArray(value) ? value : [value];
-
-    return values
-      .map((item) => {
-        if (typeof item === "object") {
-          return String(item?.name || "").toLowerCase();
-        }
-
-        return "";
-      })
-      .filter(Boolean);
-  };
+  
 
   // Filter and sort products
   const filteredProducts = useMemo(() => {
@@ -196,41 +189,23 @@ export default function Shop() {
 
     // Category
     if (filters.categories.length > 0) {
-      result = result.filter((product) => {
-        const productCategories = getRelationIds(
-          product.category || product.categories
-        );
-
-        return filters.categories.some((id) =>
-          productCategories.includes(String(id))
-        );
-      });
+      result = result.filter((product) =>
+        product.categoryIds?.some((c) => filters.categories.includes(getId(c)))
+      );
     }
 
     // Brand
     if (filters.brands.length > 0) {
-      result = result.filter((product) => {
-        const productBrands = getRelationIds(
-          product.brand || product.brands
-        );
-
-        return filters.brands.some((id) =>
-          productBrands.includes(String(id))
-        );
-      });
+      result = result.filter((product) =>
+        filters.brands.includes(getId(product.brandId))
+      );
     }
 
     // Color
     if (filters.colors.length > 0) {
-      result = result.filter((product) => {
-        const productColors = getRelationNames(
-          product.color || product.colors
-        );
-
-        return filters.colors.some((color) =>
-          productColors.includes(String(color).toLowerCase())
-        );
-      });
+      result = result.filter((product) =>
+        product.colorIds?.some((c) => filters.colors.includes(getId(c)))
+      );
     }
 
     // Minimum price
@@ -299,6 +274,9 @@ export default function Shop() {
   const totalProducts = filteredProducts.length;
   const totalPages = Math.ceil(totalProducts / showCount);
 
+
+
+
   const paginatedProducts = useMemo(() => {
     const startIndex = (currentPage - 1) * showCount;
 
@@ -315,6 +293,10 @@ export default function Shop() {
     currentPage * showCount,
     totalProducts
   );
+
+
+
+
 
   // Clear filters
   const clearAllFilters = () => {
@@ -360,10 +342,10 @@ export default function Shop() {
         )?.name || id,
     })),
 
-    ...filters.colors.map((color) => ({
+    ...filters.colors.map((id) => ({
       key: "colors",
-      value: color,
-      label: color,
+      value: id,
+      label: colors.find((item) => String(item._id) === String(id))?.name || id,
     })),
 
     ...(filters.minPrice !== ""
@@ -428,25 +410,6 @@ export default function Shop() {
     3: "grid-cols-2 sm:grid-cols-3",
     4: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4",
   };
-
-
-
-  const searchParams = useSearchParams();
-  const searchdata = searchParams.get('search')
-
-
-  useEffect(() => {
-    const fetchSearchProduct = async () => {
-      const response = await getProduct({
-        search: searchdata,
-        status: true,
-      });
-      setProducts(response?.products || []);
-    }
- 
-    fetchSearchProduct();
-
-  }, [searchdata]);
 
 
 
@@ -837,7 +800,7 @@ export default function Shop() {
           role="dialog"
           aria-modal="true"
           aria-label="Filters"
-          className={`absolute inset-x-0 bottom-0 flex h-[55vh] flex-col rounded-t-2xl bg-white shadow-2xl transition-transform duration-300 ease-out ${filterOpen
+          className={`absolute inset-x-0 bottom-0 flex h-[85vh] flex-col rounded-t-2xl bg-white shadow-2xl transition-transform duration-300 ease-out ${filterOpen
               ? "translate-y-0"
               : "translate-y-full"
             }`}
@@ -849,15 +812,7 @@ export default function Shop() {
             <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-[#e5e7ef]" />
 
             <div className="flex items-center justify-between border-b border-[#e5e7ef] pb-3">
-              <div>
-                <h3 className="text-base font-semibold text-[#202435]">
-                  Filters
-                </h3>
-
-                <p className="mt-0.5 text-xs text-[#8b90a1]">
-                  Refine your product search
-                </p>
-              </div>
+               
 
               <button
                 type="button"
