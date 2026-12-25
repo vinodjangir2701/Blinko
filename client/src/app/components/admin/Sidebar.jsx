@@ -49,10 +49,10 @@ export default function Sidebar({ isOpen, setIsOpen, mobileOpen, onMobileClose }
   }
   
   return (
-    <aside className={`fixed left-0 top-0 z-30 h-screen bg-white px-5 py-2 shadow-2xl transition-all duration-200
+    <aside className={`fixed left-0 top-0 z-30 flex h-dvh max-w-[85vw] flex-col bg-white px-5 py-2 shadow-2xl transition-all duration-200
       w-64 md:z-10 ${isOpen ? "md:w-[220px]" : "md:w-[88px]"}
-      ${mobileOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}>
-      <header className={`flex ${isOpen? 'justify-between' : 'justify-center'} items-center relative h-14 px-0 mx-0 border-b border-gray-200`}>
+      ${mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"} md:visible md:translate-x-0`}>
+      <header className={`flex justify-between ${isOpen ? '' : 'md:justify-center'} items-center relative h-14 shrink-0 px-0 mx-0 border-b border-gray-200`}>
         <Image
           src={isOpen ? "/logo.svg" : "/logo-short.svg" }
           alt="logo"
@@ -85,29 +85,29 @@ export default function Sidebar({ isOpen, setIsOpen, mobileOpen, onMobileClose }
         </button>
       </header>
       
-      <div className='my-6'>
+      <nav className='custom-scrollbar -mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-3'>
+        <ul>
         {
           sidebar_menu.map((menu, index) => (
-            <Link
-              href={menu.path}
-              key={index}
-              aria-label={menu.menu_name}
-              title={menu.menu_name}
-            >
-              <li onClick={onMobileClose} className={`flex gap-3 font-normal text-sm px-4 py-3 md:py-2 items-center my-3
+            <li key={index} className="my-2">
+              <Link
+                href={menu.path}
+                onClick={onMobileClose}
+                aria-label={menu.menu_name}
+                title={menu.menu_name}
+                className={`flex gap-3 font-normal text-sm px-4 py-3 md:py-2 items-center
                 ${menu.path == pathname  ? 'bg-[color:var(--prime-color)] text-white font-semibold' : 'hover:bg-sky-50 hover:text-sky-700'}
-                ${isOpen? 'rounded-md' : 'rounded-lg'}
-                `}>
+                ${isOpen? 'rounded-md' : 'rounded-lg md:justify-center md:px-0'}
+                `}
+              >
                 <div>{menu.menu_icon}</div>
-                {
-                  (isOpen || mobileOpen) && <h3>{menu.menu_name}</h3>
-                }
-                
-              </li>
-            </Link>
+                <h3 className={isOpen ? '' : 'md:hidden'}>{menu.menu_name}</h3>
+              </Link>
+            </li>
           ))
         }
-      </div>
+        </ul>
+      </nav>
     </aside>
   )
 }

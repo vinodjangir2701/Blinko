@@ -1,6 +1,6 @@
 "use client";
 import "../../globals.css";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { ToastContainer } from 'react-toastify';
 
 import Sidebar from "@/app/components/admin/Sidebar";
@@ -11,6 +11,25 @@ import Header from "@/app/components/admin/Header";
 export default function DashboardShell({ children }) {
   const [isOpen, setIsOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // While the mobile drawer is open: lock page scroll, close on Escape
+  // and close when the screen grows to desktop width.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setMobileOpen(false);
+    const onKeyDown = (e) => e.key === "Escape" && close();
+    const onChange = (e) => e.matches && close();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onChange);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onChange);
+    };
+  }, [mobileOpen]);
   return (
     <>
       <ToastContainer

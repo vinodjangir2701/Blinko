@@ -37,7 +37,7 @@ export default function Verified() {
 
   // Same background as Login page
   const backgroundImage =
-    "https://images.unsplash.com/photo-1596367407372-96cb88503db6?auto=format&fit=crop&fm=jpg&q=85&w=2400";
+    "homebg.png";
 
   // OTP Input Handler
   const handleChange = (value, index) => {
@@ -201,6 +201,12 @@ export default function Verified() {
         }}
       />
 
+      {/* Blue Overlay */}
+      <div className="absolute inset-0 -z-10" />
+
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#ffffff] via-transparent to-[#4a77ff]" />
+
 
 
       {/* =====================================
@@ -235,7 +241,7 @@ export default function Verified() {
           <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 blur-[80px]" />
 
           {/* Main Illustration */}
-          <Image
+          {/* <Image
             src="/graphic13-1.svg"
             alt="Verification illustration"
             width={650}
@@ -243,17 +249,9 @@ export default function Verified() {
             priority
             unoptimized
             className="relative z-10 max-h-[85%] w-full max-w-[600px] object-contain drop-shadow-[0_15px_20px_rgba(35,58,149,0.08)]"
-          />
+          /> */}
 
-          {/* Secondary Illustration */}
-          <Image
-            src="/graphic13-2.svg"
-            alt=""
-            width={110}
-            height={110}
-            unoptimized
-            className="absolute right-0 top-[12%] z-0 w-[110px]"
-          />
+           
 
         </div>
 
@@ -367,7 +365,7 @@ export default function Verified() {
             <div className="mt-7 text-center">
 
               <p className="text-sm text-[#8991A3]">
-                Didn't receive the code?
+                Didnt receive the code?
               </p>
 
               <button

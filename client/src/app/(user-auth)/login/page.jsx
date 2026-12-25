@@ -23,7 +23,7 @@ export default function LoginSign() {
 
   // Free Unsplash Background
   const backgroundImage =
-    "https://images.unsplash.com/photo-1596367407372-96cb88503db6?auto=format&fit=crop&fm=jpg&q=85&w=2400";
+    "homebg.png";
 
   // Input Styles
   const inputClass =
@@ -100,7 +100,13 @@ export default function LoginSign() {
         }}
       />
 
-       
+      {/* Blue Overlay */}
+      <div className="absolute inset-0 -z-10" />
+
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#ffffff] via-transparent to-[#4a77ff]" />
+
+
 
       {/* =====================================
           LOGO
@@ -131,15 +137,7 @@ export default function LoginSign() {
           {/* Glow */}
           <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 blur-[80px]" />
 
-          <Image
-            src="/graphic13-1.svg"
-            alt="Blinko Shopping Illustration"
-            width={650}
-            height={650}
-            priority
-            unoptimized
-            className="relative z-10 max-h-[85%] w-full max-w-[600px] object-contain drop-shadow-[0_15px_20px_rgba(35,58,149,0.08)]"
-          />
+           
 
         </div>
 

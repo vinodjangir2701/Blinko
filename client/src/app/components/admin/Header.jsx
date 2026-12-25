@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 export default function Header({ onMenuClick }) {
   return (
-    <div className='sticky top-0 h-16 w-full border-b border-gray-200 bg-white px-3 sm:px-5 lg:px-8'>
+    <div className='sticky top-0 h-16 w-full border-b border-gray-200 bg-white px-3 sm:px-5 md:pl-10'>
 
       <div className='flex justify-between items-center h-full'>
 
