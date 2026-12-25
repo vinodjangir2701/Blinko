@@ -46,8 +46,8 @@ export default function ColorProductsModal({ color, productIds }) {
           >
             {/* Header */}
             <div
-              className="flex items-center justify-between gap-4
-              border-b border-slate-200 px-6 py-5"
+              className="flex items-center justify-between gap-3
+              border-b border-slate-200 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5"
             >
               <div className="flex items-center gap-4">
                 <div
@@ -80,7 +80,7 @@ export default function ColorProductsModal({ color, productIds }) {
             </div>
 
             {/* Product Grid */}
-            <div className="overflow-y-auto p-6">
+            <div className="overflow-y-auto p-4 sm:p-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {productIds.map((product) => (
                   <div
@@ -134,7 +134,7 @@ export default function ColorProductsModal({ color, productIds }) {
             <div
               className="flex flex-wrap items-center justify-between
               gap-3 border-t border-slate-200 bg-slate-50/70
-              px-6 py-4"
+              px-4 py-4 sm:px-6"
             >
               <p className="text-sm text-slate-500">
                 Showing 1–{productIds.length} of {productIds.length} products

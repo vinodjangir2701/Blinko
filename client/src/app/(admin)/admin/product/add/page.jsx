@@ -158,7 +158,7 @@ export default function AddProduct() {
   }
 
   return (
-    <div className="p-6">
+    <div className="min-w-0 p-2 sm:p-4 lg:p-6">
       {/* Page Header */}
       <h1 className="text-lg font-semibold flex gap-4 items-center">
         <Link href="/admin/product" className="pt-0.5">
@@ -171,7 +171,7 @@ export default function AddProduct() {
         onSubmit={submitHandeler}
         action=""
         method="post"
-        className="mt-6 p-6 rounded-xl shadow-[0_15px_60px_-15px_rgba(0,0,0,0.1)]"
+        className="mt-6 rounded-xl p-4 shadow-[0_15px_60px_-15px_rgba(0,0,0,0.1)] sm:p-6"
       >
         {/* Basic Information */}
         <div className="mb-8">
@@ -180,7 +180,7 @@ export default function AddProduct() {
             Basic Information
           </h2>
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="flex flex-col gap-3">
               <label htmlFor="name">Product Name</label>
               <input
@@ -208,7 +208,7 @@ export default function AddProduct() {
               />
             </div>
 
-            <div className="col-span-2 flex flex-col gap-3">
+            <div className="col-span-1 flex flex-col gap-3 sm:col-span-2">
               <label htmlFor="shortDescription">
                 Short Description
               </label>
@@ -222,7 +222,7 @@ export default function AddProduct() {
               />
             </div>
 
-            <div className="col-span-2 flex flex-col gap-3">
+            <div className="col-span-1 flex flex-col gap-3 sm:col-span-2">
               <label htmlFor="longDescription">
                 Long Description
               </label>
@@ -246,7 +246,7 @@ export default function AddProduct() {
             Pricing Information
           </h2>
 
-          <div className="grid grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <div className="flex flex-col gap-3">
               <label htmlFor="originalPrice">Original Price (₹)</label>
               <input
@@ -300,7 +300,7 @@ export default function AddProduct() {
             Product Classification
           </h2>
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="flex flex-col gap-3">
               <label htmlFor="brandId">Brand</label>
               <Select
@@ -370,7 +370,7 @@ export default function AddProduct() {
               />
             </div>
 
-            <div className="col-span-2 flex flex-col gap-3">
+            <div className="col-span-1 flex flex-col gap-3 sm:col-span-2">
               <label htmlFor="colorIds">Available Colors</label>
               <Select
                 onChange={(e) => setColorIds(e.map((item) => item.value))}
@@ -413,9 +413,9 @@ export default function AddProduct() {
             Product Thumbnail Image
           </h2>
 
-          <div className="flex gap-8 items-stretch">
+          <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:gap-8">
             {/* Upload Box */}
-            <div className="w-1/2 h-[300px]">
+            <div className="h-[240px] w-full sm:h-[300px] sm:w-1/2">
               <label
                 htmlFor="thumbnailImage"
                 className="cursor-pointer border-2 border-dashed border-gray-300 rounded-xl p-10 text-center hover:border-sky-400 transition
@@ -447,7 +447,7 @@ export default function AddProduct() {
             </div>
 
             {/* Image Preview */}
-            <div className="w-1/2 h-[300px] border border-gray-200 rounded-xl p-2 flex items-center justify-center">
+            <div className="flex h-[240px] w-full items-center justify-center rounded-xl border border-gray-200 p-2 sm:h-[300px] sm:w-1/2">
               {thumbnail.preview && (
                 <Image
                   src={thumbnail?.preview}
@@ -539,7 +539,7 @@ export default function AddProduct() {
             Product Settings
           </h2>
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <label className="flex items-center justify-between gap-4 border border-gray-200 rounded-xl p-4 cursor-pointer">
               <div>
                 <p className="font-medium text-gray-700">
@@ -580,17 +580,17 @@ export default function AddProduct() {
         </div>
 
         {/* Submit Buttons */}
-        <div className="border-t border-gray-100 pt-6 flex justify-end gap-4">
+        <div className="flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:gap-4">
           <Link
             href="/admin/product"
-            className="px-6 py-2 rounded-xl border border-gray-300 text-gray-600 hover:bg-gray-50"
+            className="rounded-xl border border-gray-300 px-6 py-2 text-center text-gray-600 hover:bg-gray-50"
           >
             Cancel
           </Link>
 
           <button
             type="submit"
-            className="bg-[color:var(--prime-color)] hover:bg-[color:var(--sec-color)] text-white px-6 py-2 rounded-xl text-md font-medium transition"
+            className="rounded-xl bg-[color:var(--prime-color)] px-6 py-2 text-md font-medium text-white transition hover:bg-[color:var(--sec-color)]"
           >
             {
               loading ? "Loading..." : "Add Product"

@@ -72,7 +72,7 @@ export default function BrandTable({ brands = [], meta, }) {
         </button>
       </div> */}
 
-        <table className="w-full text-sm text-left">
+        <table className="w-full min-w-[760px] text-left text-sm">
           <thead className="bg-gray-50 text-gray-600">
             <tr>
               <th className="px-5 py-6">
@@ -188,7 +188,7 @@ export default function BrandTable({ brands = [], meta, }) {
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between w-full px-2 py-4">
+      <div className="flex w-full flex-col gap-3 px-2 py-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Left: info */}
         <div className="text-sm text-gray-500">
           Showing <span className="font-medium text-gray-800">
@@ -199,7 +199,7 @@ export default function BrandTable({ brands = [], meta, }) {
         </div>
 
         {/* Right: pages */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex max-w-full items-center gap-1.5 overflow-x-auto py-1">
           {/* Previous */}
           <button
             type="button"

@@ -274,9 +274,6 @@ export default function Shop() {
   const totalProducts = filteredProducts.length;
   const totalPages = Math.ceil(totalProducts / showCount);
 
-
-
-
   const paginatedProducts = useMemo(() => {
     const startIndex = (currentPage - 1) * showCount;
 
@@ -784,8 +781,7 @@ export default function Shop() {
       ================================== */}
 
       <div
-        className={`fixed inset-0 z-[100] lg:hidden ${filterOpen ? "" : "pointer-events-none"
-          }`}
+        className={`fixed inset-0 z-[100] lg:hidden ${filterOpen ? "" : "pointer-events-none"}`}
         aria-hidden={!filterOpen}
       >
         {/* Dark Overlay */}
@@ -811,14 +807,12 @@ export default function Shop() {
 
             <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-[#e5e7ef]" />
 
-            <div className="flex items-center justify-between border-b border-[#e5e7ef] pb-3">
-               
-
+            <div className="flex items-center justify-end pb-3">
               <button
                 type="button"
                 onClick={() => setFilterOpen(false)}
                 aria-label="Close filters"
-                className="rounded-full p-1.5 text-[#8b90a1] transition hover:bg-[#f7f8fb]"
+                className=" rounded-full p-1.5 text-[#8b90a1] transition hover:bg-[#f7f8fb]"
               >
                 <X size={20} />
               </button>
@@ -826,7 +820,7 @@ export default function Shop() {
           </div>
 
           {/* Scrollable Filter Content */}
-          <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-2">
             {filterOpen && (
               <ShopFilter {...filterProps} />
             )}

@@ -10,6 +10,7 @@ import Header from "@/app/components/admin/Header";
 
 export default function DashboardShell({ children }) {
   const [isOpen, setIsOpen] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState(false);
   return (
     <>
       <ToastContainer
@@ -26,13 +27,26 @@ export default function DashboardShell({ children }) {
       // transition={Bounce}
       />
       <Suspense fallback={<p>Loading sidebar...</p>}>
-        <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
+        <Sidebar
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}
+          mobileOpen={mobileOpen}
+          onMobileClose={() => setMobileOpen(false)}
+        />
       </Suspense>
-        <div className={`flex-1 flex flex-col transition-all duration-300 ${isOpen ? "ml-55" : "ml-22"}`}>
-          <Header />
-          <main className="p-6 overflow-y-auto h-[calc(100vh-100px)]">
+        {mobileOpen && (
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-20 bg-black/40 md:hidden"
+          />
+        )}
+        <div className={`min-w-0 flex-1 flex flex-col transition-all duration-300 ${isOpen ? "md:ml-[220px]" : "md:ml-[88px]"}`}>
+          <Header onMenuClick={() => setMobileOpen(true)} />
+          <main className="min-w-0 p-3 sm:p-4 lg:p-6 overflow-y-auto md:h-[calc(100vh-64px)]">
             <Suspense fallback={<div>Loading...</div>}>
-            {children}
+              {children}
             </Suspense>
           </main>
         </div>

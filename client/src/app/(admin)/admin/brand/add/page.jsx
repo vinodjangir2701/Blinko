@@ -78,7 +78,7 @@ export default function AddBrand() {
   }
 
   return (
-    <div className="p-6">
+    <div className="min-w-0 p-2 sm:p-4 lg:p-6">
       <h1 className="text-lg font-semibold flex gap-4 items-center">
         <Link href="/admin/brand" className="pt-0.5">
           <ArrowLeft />
@@ -90,10 +90,10 @@ export default function AddBrand() {
         onSubmit={submitHandeler}
         action=""
         method="post"
-        className="mt-6 p-6 rounded-xl shadow-[0_15px_60px_-15px_rgba(0,0,0,0.1)]"
+        className="mt-6 rounded-xl p-4 shadow-[0_15px_60px_-15px_rgba(0,0,0,0.1)] sm:p-6"
       >
-        <div className="flex gap-4">
-          <div className="flex gap-4 flex-col w-6/12">
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
             <label htmlFor="brandname">
               Brand Name
             </label>
@@ -109,7 +109,7 @@ export default function AddBrand() {
             />
           </div>
 
-          <div className="flex gap-4 flex-col w-6/12">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
             <label htmlFor="slug">Slug</label>
             <input
               ref={slugRef}

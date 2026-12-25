@@ -41,10 +41,12 @@ export default function ShopFilter({ categories = [], brands = [], colors = [], 
   const toggleArrayValue = (key, value) => {
     const current = filters?.[key] || [];
     const updated = current.includes(value)
-      ? current.filter((item) => item !== value)
+      ? current.filter((item) => item !== value)             /////// ****
       : [...current, value];
     updateFilter(key, updated);
   };
+
+
   const filteredBrands = brands.filter((brand) => brand.name.toLowerCase().includes(brandSearch.toLowerCase()));
   const selectedCount = (filters?.categories?.length || 0) + (filters?.brands?.length || 0) + (filters?.colors?.length || 0) + (filters?.availability ? 1 : 0);
 

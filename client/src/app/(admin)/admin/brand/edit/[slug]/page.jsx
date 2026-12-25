@@ -110,7 +110,7 @@ export default function EditBrand({ params }) {
 
 
   return (
-    <div className="p-6">
+    <div className="min-w-0 p-2 sm:p-4 lg:p-6">
 
       <h1 className="text-lg font-semibold flex gap-4 items-center">
         <Link href="/admin/brand" className="pt-0.5">
@@ -121,10 +121,10 @@ export default function EditBrand({ params }) {
 
       <form
         onSubmit={submitHandeler}
-        className="mt-6 p-6 rounded-xl shadow-sm border border-gray-100">
+        className="mt-6 rounded-xl border border-gray-100 p-4 shadow-sm sm:p-6">
 
-        <div className="flex gap-4">
-          <div className="flex flex-col gap-2 w-6/12">
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
             <label htmlFor="brandname">
               Brand Name
             </label>
@@ -140,7 +140,7 @@ export default function EditBrand({ params }) {
             />
           </div>
 
-          <div className="flex flex-col gap-2 w-6/12">
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
             <label htmlFor="slug">Slug</label>
 
             <input
@@ -218,7 +218,7 @@ export default function EditBrand({ params }) {
 
         <button
           type="submit"
-          className="mt-8 block mx-auto bg-[var(--prime-color)] hover:bg-[var(--sec-color)] text-white px-6 py-2 rounded-xl font-medium"
+          className="mt-8 block w-full bg-[var(--prime-color)] px-6 py-2 font-medium text-white hover:bg-[var(--sec-color)] sm:mx-auto sm:w-auto rounded-xl"
         >
 
           {

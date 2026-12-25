@@ -65,7 +65,7 @@ export default function UploadFile({btntype}) {
               aria-modal="true"
               aria-label="Product details"
               onClick={(e) => e.stopPropagation()}
-              className="relative flex flex-col w-full max-w-xl max-h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
+              className="relative flex max-h-[90vh] w-full max-w-xl flex-col overflow-y-auto rounded-2xl bg-white p-3 shadow-2xl sm:p-5"
             >
               <div>
                 <FileUpload

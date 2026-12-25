@@ -86,10 +86,10 @@ export default function Product() {
 
 
   return (
-    <div className="p-6">
+    <div className="min-w-0 p-2 sm:p-4 lg:p-6">
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="mb-6 flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
 
         <div>
           <h1 className="text-xl font-semibold text-gray-800">
@@ -104,7 +104,7 @@ export default function Product() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           <button
             type="button"
             onClick={handleDeleteSelected}
@@ -130,7 +130,7 @@ export default function Product() {
       {/* Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-x-auto">
 
-        <table className="w-full text-sm text-left">
+        <table className="w-full min-w-[700px] text-left text-sm">
           <thead className="bg-gray-50 text-gray-800">
             <tr>
               <th className="px-4 py-6">
@@ -218,7 +218,7 @@ export default function Product() {
 
 
       {/* Footer */}
-      <div className="flex items-center justify-between w-full px-2 py-4">
+      <div className="flex w-full flex-col gap-3 px-2 py-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Left: info */}
         <div className="text-sm text-gray-500">
           Showing <span className="font-medium text-gray-800">
@@ -229,7 +229,7 @@ export default function Product() {
         </div>
 
         {/* Right: pages */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex max-w-full items-center gap-1.5 overflow-x-auto py-1">
           {/* Previous */}
           <button
             type="button"

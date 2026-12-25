@@ -9,7 +9,7 @@ export default function Pagination({ page, totalPage, basePath }) {
     "px-3 h-9 flex items-center text-sm border border-gray-200 rounded-lg select-none";
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex max-w-full items-center gap-1.5 overflow-x-auto py-1">
       {/* Prev */}
       {page > 1 ? (
         <Link href={`${basePath}?page=${page - 1}`}>

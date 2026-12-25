@@ -31,9 +31,9 @@ export default function ColorPage() {
 
 
   return (
-    <div className="p-6">
+    <div className="min-w-0 p-2 sm:p-4 lg:p-6">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="mb-6 flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-xl font-semibold text-gray-800">
             Color
@@ -54,7 +54,7 @@ export default function ColorPage() {
 
       {/* Table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-x-auto">
-        <table className="w-full text-sm text-left">
+        <table className="w-full min-w-[680px] text-left text-sm">
           <thead className="bg-gray-50 text-gray-600">
             <tr>
               {

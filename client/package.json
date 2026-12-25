@@ -9,7 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@lottiefiles/dotlottie-react": "^0.22.3",
+    "@animateicons/react": "^0.13.1",
+    "@lottiefiles/dotlottie-react": "^0.22.5",
     "@reduxjs/toolkit": "^2.14.0",
     "axios": "^1.20.0",
     "dotenv": "^18.0.7",

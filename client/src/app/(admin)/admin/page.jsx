@@ -173,7 +173,7 @@ function StatusBadge({ status }) {
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-[#f8f9fc] p-4 sm:p-6 lg:p-8">
+    <div className="w-full">
       <div className="mx-auto max-w-[1600px] space-y-6">
 
         {/* Page Header */}
